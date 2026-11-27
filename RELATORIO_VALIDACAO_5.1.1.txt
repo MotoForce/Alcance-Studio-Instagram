@@ -1,0 +1,36 @@
+RELATÓRIO DE VALIDAÇÃO — ALCANCE STUDIO 5.1.1 UNIFICADO
+Data: 27/11/2026
+
+ESCOPO IMPLEMENTADO
+- Marca pública consolidada como Alcance Studio.
+- Novo item “Marketing e inteligência” na navegação principal.
+- View integrada com iframe de mesma origem para isolar DOM/CSS/JavaScript do módulo legado.
+- Link para abrir o módulo em aba própria e retorno ao Alcance Studio.
+- Inclusão do módulo de campanhas/inteligência, configuração pública e documentos.
+- Backend Python, documentação SQL e testes incluídos no pacote.
+- Manifest PWA principal atualizado para 5.1.1; ícones e service worker principal adicionados.
+- Manifest do módulo corrigido para start_url ./index.html.
+- Documentos de privacidade e termos enviados para o Alcance Studio incluídos na raiz.
+
+VALIDAÇÕES EXECUTADAS
+- Parsing HTML: sem erros reportados pelo parser.
+- IDs duplicados: nenhum encontrado na página principal nem no módulo.
+- JavaScript: node --check aprovado para os scripts inline principal e módulo.
+- Referências locais: todos os links relativos de main e módulo resolvidos.
+- Precache do service worker: todos os arquivos listados existem.
+- ZIP: teste de integridade aprovado.
+- Testes Python do backend/contrato: 7/7 aprovados.
+
+LIMITES / PRÓXIMA ETAPA
+- Não foi executado teste de navegador real em Android/desktop nesta sessão.
+- OAuth do Instagram, Supabase online, Render, webhook de checkout e publicação real não foram exercitados com credenciais vivas.
+- Publicação real continua bloqueada pelas condições de segurança existentes; não foi ativada.
+- Dados locais permanecem nas chaves originais; não há migração automática de campanhas, drafts ou métricas.
+- Identificadores técnicos e nomes de tabelas/endpoints legados permanecem no backend para compatibilidade, sem manter DivulgaCerto como marca pública separada.
+- O ZIP foi preparado; nenhuma alteração foi enviada ao GitHub nesta etapa.
+
+REVISÃO DE CONSISTÊNCIA VISUAL — 5.1.1
+Após apontamento do usuário, foram corrigidos rótulos públicos herdados da versão 5.0: identificação de estratégia, Central editorial, avisos, rodapé e nome de agenda exportada. O pacote foi renomeado para 5.1.1 para diferenciar esta correção. A validação anterior não incluía inspeção visual de todos esses textos; a revisão textual foi executada nesta correção.
+
+ENTREGA FINAL 5.1.1
+O guia de publicação foi atualizado para instruir a publicação de toda a estrutura do pacote, e não apenas do index.html. Nenhuma publicação no GitHub foi realizada nesta entrega.

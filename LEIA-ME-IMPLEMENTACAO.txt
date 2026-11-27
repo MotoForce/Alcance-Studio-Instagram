@@ -1,0 +1,31 @@
+ALCANCE STUDIO 5.1.1 — PLATAFORMA UNIFICADA
+Autor: Nailson Rodrigues de Lima
+
+O Alcance Studio passa a reunir o editor e planejamento original com o módulo de inteligência de marketing, campanhas, links rastreáveis e métricas de conversão.
+
+ESTRUTURA
+- index.html: aplicação principal Alcance Studio 5.1.1.
+- modules/inteligencia/: módulo integrado de marketing em isolamento de iframe.
+- backend/marketing-intelligence/api/: API Python original de análise e tracking.
+- backend/marketing-intelligence/docs/: SQL e orientações técnicas originais.
+- backend/marketing-intelligence/tests/: testes originais do backend/contrato.
+
+PUBLICAÇÃO
+1. Publique o conteúdo da pasta Alcance_Studio_Unificado_5.1.1 em hospedagem HTTPS.
+2. Defina index.html como página inicial.
+3. A pasta modules/inteligencia deve permanecer no caminho indicado; não mover seu index.html isoladamente.
+4. Para PWA e integrações de servidor, revise manifest, service worker e configuração do backend na documentação incluída.
+
+SEGURANÇA
+- O arquivo config.js contém apenas URL e chave pública publishable/anon para autenticação do navegador.
+- Nunca inserir SUPABASE_SECRET_KEY, service_role, token de webhook ou segredos OAuth no frontend.
+- A publicação real no Instagram permanece sujeita aos controles e configuração do servidor do Alcance Studio.
+
+MÉTRICAS
+Compartilhamentos, cliques rastreados e conversões confirmadas são eventos distintos. Conversões/receita dependem de webhook autenticado do checkout. Métricas externas não são inventadas nem estimadas.
+
+NOTA DE INTEGRAÇÃO
+O módulo foi integrado por navegação e iframe de mesma origem para preservar o funcionamento do código legado e evitar colisões de DOM/JavaScript. Os dados locais existentes continuam nas chaves originais e não são migrados automaticamente.
+
+CORREÇÃO DE CONSISTÊNCIA 5.1.1
+Os rótulos públicos de versão na navegação, estratégia editorial, central editorial, rodapé e agenda foram revisados para a versão 5.1.1. A versão anterior 5.1 apresentava campos visíveis herdados da interface 5.0.

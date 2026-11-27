@@ -1,0 +1,26 @@
+ALCANCE STUDIO 5.1.1 — GUIA DE PUBLICAÇÃO
+
+1. Extraia o ZIP mantendo a pasta Alcance_Studio_Unificado_5.1.1 e toda a estrutura interna.
+2. Publique TODOS os arquivos dessa pasta na raiz do site HTTPS (ou dentro de uma subpasta, preservando os caminhos relativos).
+3. A página inicial é index.html.
+4. Não publique somente index.html: o módulo integrado está em modules/inteligencia/ e precisa permanecer nesse caminho.
+5. Mantenha manifest.webmanifest, sw.js, ícones, termos e política de privacidade no mesmo nível de index.html.
+6. Se o site já estiver publicado, faça backup da versão anterior antes de substituir os arquivos.
+7. Após publicar, abra o site no navegador Android, atualize/reinstale o PWA se a versão antiga estiver em cache e teste:
+   - navegação principal;
+   - Estratégia editorial;
+   - Marketing e inteligência;
+   - abertura do módulo em nova aba;
+   - funcionamento offline básico;
+   - links para termos e privacidade.
+
+BACKEND
+- A pasta backend/marketing-intelligence contém o código Python e documentação do serviço de inteligência/rastreamento.
+- O backend não é executado por hospedagem estática/GitHub Pages. Mantenha-o no serviço Python já configurado (ex.: Render) e confira variáveis de ambiente no painel do serviço.
+- Nunca coloque SUPABASE_SECRET_KEY, service_role, tokens de webhook ou segredos OAuth em arquivos públicos.
+- Não altere os segredos ou ative publicação real do Instagram sem validar OAuth, aprovações, cron e controles do servidor.
+
+DADOS E COMPATIBILIDADE
+- O módulo integrado usa iframe de mesma origem para reduzir conflitos com o app principal.
+- Dados locais antigos permanecem em seus armazenamentos originais; esta entrega não executa migração automática.
+- Faça backup dos dados locais antes de limpar cache, reinstalar PWA ou trocar o site.

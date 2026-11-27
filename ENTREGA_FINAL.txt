@@ -1,0 +1,16 @@
+ALCANCE STUDIO UNIFICADO 5.1.1
+Titular: Nailson Rodrigues de Lima
+
+ENTREGÁVEIS
+- Aplicação principal Alcance Studio 5.1.1
+- Módulo integrado Marketing e inteligência
+- API Python e documentação técnica de backend
+- Manifest PWA, service worker e ícones
+- Termos de uso e política de privacidade
+- Guia de publicação atualizado
+- Relatório de validação
+
+ESTADO
+Pacote final de entrega preparado e validado estruturalmente.
+Não foi publicado no GitHub nem em hospedagem nesta etapa.
+A validação funcional final deve ser feita no navegador após publicar, com teste de login, serviços online e integrações reais.
