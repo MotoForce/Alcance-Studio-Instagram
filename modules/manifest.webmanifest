@@ -1,0 +1,17 @@
+{
+  "name": "Alcance Studio 5.1.1 — Inteligência de Campanhas",
+  "short_name": "Alcance Studio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#14213d",
+  "description": "Módulo de inteligência de campanhas integrado ao Alcance Studio.",
+  "icons": [
+    {
+      "src": "./alcance-studio-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
