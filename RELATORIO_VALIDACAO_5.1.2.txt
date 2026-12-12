@@ -1,0 +1,29 @@
+RELATÓRIO DE VALIDAÇÃO — ALCANCE STUDIO 5.1.2 UNIFICADO
+
+ALTERAÇÕES
+- Incluído botão Continuar com Google na autenticação da aplicação principal.
+- Fluxo OAuth iniciado pelo endpoint /auth/v1/authorize do Supabase, com provider=google.
+- redirect_to dinâmico calculado por location.origin + location.pathname, evitando retorno fixo ao domínio antigo.
+- Tratamento do retorno OAuth por access_token e refresh_token no fragmento da URL.
+- Sessão persistida usando a rotina existente setSession.
+- Login e cadastro por e-mail/senha preservados.
+- Módulo modules/inteligencia preservado, incluindo sua integração Supabase preexistente.
+
+VALIDAÇÃO ESTÁTICA EXECUTADA
+- Conferência de presença do botão e listener Google.
+- Conferência de endpoint OAuth e redirect dinâmico.
+- Conferência de leitura e persistência dos tokens do retorno.
+- Conferência de preservação dos handlers de login/cadastro por e-mail.
+- Verificação sintática JavaScript via Node quando disponível.
+- Verificação de integridade do ZIP.
+
+LIMITES
+- OAuth real exige provedor Google habilitado e Client ID/Secret válidos no Supabase.
+- Google Cloud deve autorizar o callback do projeto Supabase: https://<PROJECT_REF>.supabase.co/auth/v1/callback.
+- Supabase Auth > URL Configuration deve incluir a URL pública exata da hospedagem em Redirect URLs.
+- Não foram fornecidas credenciais OAuth nem acesso às configurações secretas do provedor; portanto, login real não foi homologado nesta entrega.
+- Não compartilhar access_token, refresh_token ou client_secret.
+
+IMPORTANTE
+- A aplicação principal usa configuração Supabase informada no próprio painel de conexão (URL e chave publishable).
+- O módulo modules/inteligencia mantém a configuração pública própria em modules/inteligencia/config.js; não alteramos o projeto Supabase legado desse módulo.

@@ -1,4 +1,4 @@
-RELATÓRIO DE VALIDAÇÃO — ALCANCE STUDIO 5.1.1 UNIFICADO
+RELATÓRIO DE VALIDAÇÃO — ALCANCE STUDIO 5.1.2 UNIFICADO
 Data: 27/11/2026
 
 ESCOPO IMPLEMENTADO
@@ -8,7 +8,7 @@ ESCOPO IMPLEMENTADO
 - Link para abrir o módulo em aba própria e retorno ao Alcance Studio.
 - Inclusão do módulo de campanhas/inteligência, configuração pública e documentos.
 - Backend Python, documentação SQL e testes incluídos no pacote.
-- Manifest PWA principal atualizado para 5.1.1; ícones e service worker principal adicionados.
+- Manifest PWA principal atualizado para 5.1.2; ícones e service worker principal adicionados.
 - Manifest do módulo corrigido para start_url ./index.html.
 - Documentos de privacidade e termos enviados para o Alcance Studio incluídos na raiz.
 
@@ -29,8 +29,8 @@ LIMITES / PRÓXIMA ETAPA
 - Identificadores técnicos e nomes de tabelas/endpoints legados permanecem no backend para compatibilidade, sem manter DivulgaCerto como marca pública separada.
 - O ZIP foi preparado; nenhuma alteração foi enviada ao GitHub nesta etapa.
 
-REVISÃO DE CONSISTÊNCIA VISUAL — 5.1.1
-Após apontamento do usuário, foram corrigidos rótulos públicos herdados da versão 5.0: identificação de estratégia, Central editorial, avisos, rodapé e nome de agenda exportada. O pacote foi renomeado para 5.1.1 para diferenciar esta correção. A validação anterior não incluía inspeção visual de todos esses textos; a revisão textual foi executada nesta correção.
+REVISÃO DE CONSISTÊNCIA VISUAL — 5.1.2
+Após apontamento do usuário, foram corrigidos rótulos públicos herdados da versão 5.0: identificação de estratégia, Central editorial, avisos, rodapé e nome de agenda exportada. O pacote foi renomeado para 5.1.2 para diferenciar esta correção. A validação anterior não incluía inspeção visual de todos esses textos; a revisão textual foi executada nesta correção.
 
-ENTREGA FINAL 5.1.1
+ENTREGA FINAL 5.1.2
 O guia de publicação foi atualizado para instruir a publicação de toda a estrutura do pacote, e não apenas do index.html. Nenhuma publicação no GitHub foi realizada nesta entrega.

@@ -1,8 +1,8 @@
-ALCANCE STUDIO UNIFICADO 5.1.1
+ALCANCE STUDIO UNIFICADO 5.1.2
 Titular: Nailson Rodrigues de Lima
 
 ENTREGÁVEIS
-- Aplicação principal Alcance Studio 5.1.1
+- Aplicação principal Alcance Studio 5.1.2
 - Módulo integrado Marketing e inteligência
 - API Python e documentação técnica de backend
 - Manifest PWA, service worker e ícones
