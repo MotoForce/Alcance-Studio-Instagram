@@ -1,0 +1,25 @@
+PASSE PARA O CONCURSO — VERSÃO 18.2.1
+
+BASE
+- Mantida a estrutura GitHub Pages anterior, incluindo PIX, imagens, CSS, biblioteca, tutor e progresso local.
+- Corrigidas as três referências visíveis da biblioteca que permaneciam em 18.0; contagem de flashcards alinhada para 2.132.
+
+EXPANSÃO PEDAGÓGICA
+- Questões: 3.170 -> 3.274 (+104; quatro novas por eixo, nos 26 eixos).
+- Flashcards: 2.080 -> 2.132 (+52; dois novos aplicados por eixo).
+- Aprofundamentos: 52 -> 78 (+26; um novo por eixo, derivado dos dossiês existentes).
+- Novos exercícios trabalham interpretação de evidências, limites inferenciais, método de análise e aplicação conceitual.
+
+QA AUTOMATIZADO
+- IDs únicos; enunciados novos sem duplicação literal; vínculo com os 26 eixos; campos obrigatórios; JSON válido; sintaxe JavaScript; versão alinhada; caminhos locais e PIX preservados.
+- Não há homologação independente de especialista. Questões e aprofundamentos novos permanecem identificados como revisão humana pendente.
+- O aumento de quantidade não deve ser interpretado como cobertura integral de qualquer edital.
+
+LIMITES
+- Testes locais não comprovam renderização em navegador Android nem publicação no GitHub Pages.
+- O conteúdo normativo deve ser conferido com legislação, normas técnicas e edital vigentes.
+
+CORREÇÃO 18.2.1
+- Cabeçalho da biblioteca, título dos flashcards e comentário de identificação alinhados em 18.2.1.
+- Contagem visível de flashcards alinhada em 2.132.
+- Mantida a metadata tutorBaseVersion=18.0 como referência histórica da base do tutor, não como versão da aplicação.
