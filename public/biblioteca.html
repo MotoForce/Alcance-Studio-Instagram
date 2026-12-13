@@ -79,7 +79,35 @@ function allowed(t){return t.group==='basico'||t.group==='complementar'||t.group
 function listTopics(){return T.filter(allowed)}
 function groupName(t){return t.group==='basico'?'P1 — Básicos':t.group==='complementar'?'P2 — Complementares':'P3 — Específicos'}
 function opts(sel,items,all){var value=sel.value;sel.innerHTML=all?'<option value="all">Todas as disciplinas permitidas</option>':'';items.forEach(function(t){sel.add(new Option(t.id+' — '+t.title,t.id))}); if(Array.prototype.some.call(sel.options,function(o){return o.value===value}))sel.value=value; else if(all)sel.value='all'}
-function switchTo(view){var target=document.getElementById('view-'+view);if(!target)return false;document.querySelectorAll('[id^="view-"]').forEach(function(p){p.hidden=p!==target});document.querySelectorAll('.navbtn[data-view]').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.view===view))});if(view==='inicio')renderHome();if(view==='edital')renderEdital();if(view==='aulas')renderAulas();if(view==='questoes')renderQuestionOptions();if(view==='mapas')renderMap();if(view==='flashcards')renderFlash();if(view==='discursivas')renderEssay();if(view==='qa')renderQA();if(view==='dados')renderData();if(view==='mentor')setupMentorTopics();target.scrollIntoView({behavior:'smooth',block:'start'});return true}
+function switchTo(view){
+ var target=document.getElementById('view-'+view);
+ if(!target)return false;
+ // A seção é exibida antes da renderização para que uma falha de conteúdo
+ // nunca deixe o usuário preso na tela anterior.
+ document.querySelectorAll('[id^="view-"]').forEach(function(p){p.hidden=p!==target});
+ document.querySelectorAll('.navbtn[data-view]').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.view===view))});
+ try {
+  if(view==='inicio')renderHome();
+  else if(view==='edital')renderEdital();
+  else if(view==='aulas')renderAulas();
+  else if(view==='questoes')renderQuestionOptions();
+  else if(view==='simulados') { /* controles e dados são preparados em init */ }
+  else if(view==='mapas')renderMap();
+  else if(view==='flashcards')renderFlash();
+  else if(view==='discursivas')renderEssay();
+  else if(view==='qa')renderQA();
+  else if(view==='dados')renderData();
+  else if(view==='mentor')setupMentorTopics();
+ } catch(error) {
+  var notice=document.createElement('div');
+  notice.className='bad';
+  notice.setAttribute('role','alert');
+  notice.textContent='Não foi possível carregar esta área: '+(error&&error.message?error.message:'erro inesperado')+'. Recarregue a biblioteca e tente novamente.';
+  target.prepend(notice);
+ }
+ try{target.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}
+ return true;
+}
 function setSpec(v){state.spec=v;save();$('specialty').value=v;setupMentorTopics();['lesson-topic','question-topic','flash-topic','map-topic'].forEach(function(id){opts($(id),listTopics(),id==='question-topic'||id==='flash-topic')});$('edital-group').value='all';renderHome()}
 function score(m){return '<div class="metric"><strong class="num">'+escape(m[0])+'</strong><span>'+escape(m[1])+'</span></div>'}
 function renderHome(){var ids=listTopics().map(function(t){return t.id});var attempts=Object.keys(state.history).filter(function(id){return Q.some(function(q){return q.id===id})});var reviewed=Object.keys(state.flash).length;var completed=ids.filter(function(id){return state.checks[id]}).length;$('home-stats').innerHTML=score([ids.length,'Disciplinas previstas em sua trilha'])+score([completed,'Eixos marcados como estudados'])+score([attempts.length,'Questões resolvidas (IDs únicos)'])+score([reviewed,'Cartões revisados'])+score([QA.counts.unidades_didaticas,'Unidades de aula disponíveis no catálogo']);
@@ -221,7 +249,6 @@ function importBackup(f){if(!f)return;if(f.size>1000000){$('storage-feedback').i
  if(Array.isArray(y.simulations))state.simulations=y.simulations.slice(-40).filter(function(s){return s&&Number.isFinite(Number(s.total))});save();setSpec(state.spec);renderData();$('storage-feedback').innerHTML='<div class="ok">Backup importado com campos validados.</div>'};reader.readAsText(f)}
 function clearAll(){if(!confirm('Deseja realmente apagar o progresso, as notas, o aceite e as revisões locais?'))return;state={spec:'auditoria',daily:15,checks:{},history:{},flash:{},simulations:[],essay:{},accepted:false};save();setSpec('auditoria');renderData();$('storage-feedback').innerHTML='<div class="ok">Dados locais da aplicação reiniciados.</div>'}
 function init(){load();T.forEach(function(t){if(!COURSE[t.id])throw Error('Conteúdo ausente: '+t.id)});$('specialty').value=state.spec;$('daily').value=String(state.daily);setupMentorTopics();['lesson-topic','question-topic','flash-topic','map-topic'].forEach(function(id){opts($(id),listTopics(),id==='question-topic'||id==='flash-topic')});
- document.addEventListener('click',function(e){var b=e.target.closest('[data-view],[data-go]');if(!b)return;var v=b.dataset.view||b.dataset.go;if(v){e.preventDefault();switchTo(v)}},true);
  $('specialty').onchange=function(){setSpec(this.value)};$('start-path').onclick=newMission;$('daily').onchange=function(){state.daily=Number(this.value);save()};
  $('edital-group').onchange=renderEdital;$('edital-search').oninput=renderEdital;$('lesson-topic').onchange=renderAulas;$('lesson-search').oninput=renderAulas;
  $('question-new').onclick=function(){qWrongOnly=false;newQuestion()};$('question-wrong').onclick=function(){qWrongOnly=true;newQuestion()};$('question-quality').onchange=renderQuestionOptions;
@@ -233,6 +260,24 @@ function init(){load();T.forEach(function(t){if(!COURSE[t.id])throw Error('Conte
  $('workshop-new').onclick=workshopShow;$('workshop-topic').onchange=workshopShow;$('mentor-ask').onclick=mentorAsk; $('mentor-query').onkeydown=function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter')mentorAsk()};$('mentor-diagnostic').onclick=mentorDiagnostic;$('mentor-path').onclick=mentorSevenDays;$('home-mentor').onclick=function(){switchTo('mentor')};$('mentor-examples').onclick=function(){$('mentor-query').value='Qual a diferença entre risco inerente e risco residual?';mentorAsk()};
  $('export-backup').onclick=backup;$('import-backup').onchange=function(){importBackup(this.files[0]);this.value=''};$('clear-all').onclick=clearAll;
  $('terms-save').onclick=function(){if(!$('terms-accept').checked){$('terms-status').textContent='Marque a caixa de leitura e aceite para registrar.';return}state.accepted=true;save();renderData()};renderHome();switchTo('inicio')}
-try{init()}catch(error){var err=document.createElement('div');err.className='bad';err.textContent='Falha ao carregar aplicativo: '+error.message;document.querySelector('.content').prepend(err)}
+// Navegação delegada instalada antes da inicialização de componentes e renderizadores.
+document.addEventListener('click',function(e){
+ var node=e.target;
+ var button=node&&node.closest?node.closest('[data-view],[data-go]'):null;
+ if(!button)return;
+ var view=button.dataset.view||button.dataset.go;
+ if(!view)return;
+ e.preventDefault();
+ switchTo(view);
+},true);
+// Fallback direto: mantém os menus acionáveis mesmo se a delegação for bloqueada
+// por algum componente de terceiros ou alteração de propagação.
+document.querySelectorAll('.navbtn[data-view]').forEach(function(button){
+ button.addEventListener('click',function(e){
+  e.preventDefault();
+  switchTo(button.dataset.view);
+ },false);
+});
+try{init()}catch(error){var err=document.createElement('div');err.className='bad';err.textContent='Falha ao carregar aplicativo: '+error.message;var content=document.querySelector('.content');if(content)content.prepend(err);else document.body.prepend(err)}
 })();
 </script></body></html>

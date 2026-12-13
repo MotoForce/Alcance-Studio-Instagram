@@ -2,7 +2,7 @@
  * Cache estritamente publico. NUNCA interceptar /api/, tokens ou Premium.
  */
 'use strict';
-const CACHE = 'passe-public-v18-0-audit-20261213';
+const CACHE = 'passe-public-v18-0-1-navigation-fix-20261213';
 const PREFIX = 'passe-public-';
 const SHELL = [
  '/', '/index.html', '/style.css', '/app.js', '/config.js', '/pwa.js',
