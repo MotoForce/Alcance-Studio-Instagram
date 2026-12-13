@@ -1,5 +1,5 @@
-name: Publicar Passe para o Concurso 18.0.1
-on:
+name: Publicar Passe para o Concurso 18.0.2
+'on':
   workflow_dispatch:
   push:
     branches: [main]
