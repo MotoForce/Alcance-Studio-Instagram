@@ -1,4 +1,4 @@
-/* Passe para o Concurso PWA v16.5 • Firebase — © 2026 Nailson Rodrigues de Lima.
+/* Passe para o Concurso PWA v17.1 • Firebase — © 2026 Nailson Rodrigues de Lima.
  * Cache estritamente publico. NUNCA interceptar /api/, tokens ou Premium.
  */
 'use strict';

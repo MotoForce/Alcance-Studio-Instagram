@@ -114,6 +114,3 @@ html{scroll-behavior:smooth}body{background:linear-gradient(#f2f8f6,#eef4f5);lin
 .support-qr strong{display:block;color:#17483e}
 .support-qr p{margin:6px 0 0;color:#52666b;font-size:.9rem}
 @media(max-width:520px){.support-qr{flex-direction:column;align-items:center;text-align:center}.support-qr img{width:min(100%,240px)}}
-
-/* 17.0.1 — rótulo PIX legível em telas estreitas */
-.support-pix .support-label{display:block;margin:0 0 7px;line-height:1.35}.support-pix>div{min-width:0}.support-pix strong{display:block;line-height:1.4;overflow-wrap:anywhere}.support-pix small{display:block;margin-top:7px;line-height:1.4}
