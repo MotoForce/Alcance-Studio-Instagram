@@ -16,6 +16,7 @@ requireIt(fs.existsSync(path.join(root,'.github','workflows','deploy-cloudflare.
 const index=fs.readFileSync(path.join(root,'public','index.html'),'utf8');
 const app=fs.readFileSync(path.join(root,'public','app.js'),'utf8');
 const lib=fs.readFileSync(path.join(root,'public','biblioteca.html'),'utf8');
+const sw=fs.readFileSync(path.join(root,'public','sw.js'),'utf8');
 requireIt(index.includes('Versão 18.0'),'Versão divergente no index');
 requireIt(index.includes('id="copy-pix"'),'Botão PIX ausente');
 requireIt(app.includes("navigator.clipboard.writeText(PIX_KEY)"),'Clipboard API ausente');
@@ -25,4 +26,5 @@ for(const view of ['inicio','edital','aulas','questoes','simulados','flashcards'
  requireIt(lib.includes('id="view-'+view+'"'),'Seção de navegação ausente: '+view);
 }
 requireIt(lib.includes('v18.0'),'Versão divergente na biblioteca');
+for(const lot of ['lote-01-pcc-2001-2052.json','lote-02-pcc-2053-3045.json','lote-03-pcc-3046-4038.json','lote-04-final-pcc-4039-5000.json']) requireIt(sw.includes('/expansao/'+lot),'Lote ausente do cache PWA: '+lot);
 console.log('QA local 18.0: estrutura, biblioteca, PIX, navegação, assets e bindings verificados. Deploy ainda requer validação em produção.');
