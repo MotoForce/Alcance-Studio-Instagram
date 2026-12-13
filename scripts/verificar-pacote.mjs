@@ -36,10 +36,13 @@ for (const match of lib.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) 
   new vm.Script(match[2], {filename:'biblioteca.html:inline-script'});
 }
 
-requireIt(index.includes('Edição 18.1.1'),'Versão divergente no index');
+requireIt(index.includes('Edição 18.1.2'),'Versão divergente no index');
 requireIt(index.includes('id="copy-pix"'),'Botão PIX ausente');
 requireIt(app.includes("navigator.clipboard.writeText(PIX_KEY)"),'Clipboard API ausente');
-requireIt(!app.includes('document.execCommand(\'copy\')'),'Fallback de cópia obsoleto ainda presente');
+requireIt(app.includes("navigator.clipboard.writeText(PIX_KEY)"),'Clipboard API ausente');
+requireIt(app.includes("document.execCommand('copy')"),'Fallback de cópia para navegadores móveis ausente');
+requireIt(app.includes("field.setSelectionRange(0,field.value.length)"),'Seleção manual de chave PIX ausente');
+requireIt(app.includes("field.remove()"),'Limpeza do campo temporário de cópia ausente');
 requireIt(lib.includes('function switchTo(view)'), 'Navegação ausente');
 requireIt(lib.includes('document.addEventListener(\'click\''), 'Delegação global de navegação ausente');
 requireIt(lib.includes("button.addEventListener('click'"), 'Fallback direto dos menus ausente');
@@ -64,4 +67,4 @@ requireIt(!/cebraspe|\bcgu\b/i.test(JSON.stringify(content.course.refs)),'Refer�
 requireIt(lib.includes('function mentorNextStep(topic)'),'Recomendação adaptativa do tutor ausente');
 requireIt(lib.includes('function mentorQueryHints(query)'),'Expansão de intenção do tutor ausente');
 requireIt(lib.includes('Tutor nativo adaptativo'),'Identificação do tutor nativo ausente');
-console.log('QA local 18.1.1: sintaxe, estrutura, PIX, navegação, manifesto, ícones PWA, precache e bindings verificados. Testes visuais e deploy ainda requerem validação em produção.');
+console.log('QA local 18.1.2: sintaxe, estrutura, PIX, navegação, manifesto, ícones PWA, precache e bindings verificados. Testes visuais e deploy ainda requerem validação em produção.');
