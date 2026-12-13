@@ -1,5 +1,5 @@
-name: Publicar Passe para o Concurso 17.2
-on:
+name: Publicar Passe para o Concurso 18.0.1
+'on':
   workflow_dispatch:
   push:
     branches: [main]
@@ -10,6 +10,11 @@ on:
       - 'package.json'
       - 'scripts/**'
       - '.github/workflows/deploy-cloudflare.yml'
+permissions:
+  contents: read
+concurrency:
+  group: passe-concurso-production
+  cancel-in-progress: false
 jobs:
   validar-e-publicar:
     runs-on: ubuntu-latest
@@ -22,9 +27,9 @@ jobs:
           node-version: '22'
       - name: Instalar dependências
         run: npm install
-      - name: Validar sintaxe
+      - name: Validar sintaxe e scripts
         run: npm test
-      - name: Validar pacote e bindings
+      - name: Validar pacote e navegação
         run: npm run verificar
       - name: Publicar na Cloudflare
         run: npx wrangler deploy
