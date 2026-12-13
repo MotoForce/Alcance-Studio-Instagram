@@ -21,6 +21,8 @@ jobs:
           node-version: '22'
       - name: Integrar os quatro lotes
         run: node scripts/integrar-expansao-5000.mjs
+      - name: Verificar idempotência da integração
+        run: node scripts/integrar-expansao-5000.mjs
       - name: Verificar sintaxe e QA
         run: npm test
       - name: Verificar pacote
