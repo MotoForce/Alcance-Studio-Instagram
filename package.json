@@ -9,7 +9,7 @@
     "migrate:local": "wrangler d1 migrations apply passe-concurso-d1 --local",
     "migrate:remote": "wrangler d1 migrations apply passe-concurso-d1 --remote",
     "deploy": "node scripts/integrar-expansao-5000.mjs && wrangler deploy",
-    "test": "node --check src/worker.mjs && node --check public/app.js && node scripts/qa-expansao-20k.mjs && node scripts/qa-inteligente.mjs",
+    "test": "node --check src/worker.mjs && node --check public/app.js && node --check scripts/integrar-expansao-5000.mjs && node --check scripts/qa-expansao-20k.mjs && node --check scripts/qa-inteligente.mjs && node scripts/qa-expansao-20k.mjs && node scripts/qa-inteligente.mjs",
     "configurar": "node scripts/configurar-vinculos.mjs",
     "verificar": "node scripts/verificar-pacote.mjs && node scripts/qa-expansao-20k.mjs && node scripts/qa-inteligente.mjs"
   },
