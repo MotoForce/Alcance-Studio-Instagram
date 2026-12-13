@@ -1,4 +1,4 @@
-name: Publicar Passe para o Concurso 17.2
+name: Publicar Passe para o Concurso 18.0
 on:
   workflow_dispatch:
   push:
@@ -22,6 +22,8 @@ jobs:
           node-version: '22'
       - name: Instalar dependências
         run: npm install
+      - name: Integrar e validar banco de 5.000 questões
+        run: node scripts/integrar-expansao-5000.mjs
       - name: Validar sintaxe
         run: npm test
       - name: Validar pacote e bindings
