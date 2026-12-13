@@ -1,4 +1,4 @@
-/* Passe para o Concurso — inicialização PWA v16.5.
+/* Passe para o Concurso — inicialização PWA v17.2.
  * Instalação é uma ação iniciada pelo usuário; não altera licenças.
  */
 (() => {
@@ -13,13 +13,13 @@
     const online=navigator.onLine;
     dot.className='pwa-dot '+(online?'is-online':'is-offline');
     if(!online) {
-      state.textContent='Sem internet • modo demonstração';
+      state.textContent='Sem internet • modo offline';
       hint.textContent='Questões, cartões, tutor local e progresso funcionam offline depois do primeiro carregamento. Premium, Google e Kiwify exigem conexão.';
     } else if(standalone()) {
       state.textContent='Aplicativo instalado';
-      hint.textContent='Demonstração disponível offline após o primeiro carregamento. Licença e Premium requerem conexão.';
+      hint.textContent='Acesso integral disponível offline após o primeiro carregamento. Licença e Premium requerem conexão.';
     } else {
-      state.textContent='Demonstração disponível';
+      state.textContent='Acesso integral disponível';
       hint.textContent='Instale no celular para estudar com os recursos demonstrativos também offline.';
     }
   }

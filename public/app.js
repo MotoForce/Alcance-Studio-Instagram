@@ -1,7 +1,32 @@
 /* Passe para o Concurso © 2026 Nailson Rodrigues de Lima — Cloudflare + Firebase */
 const c=window.PASSE_CONFIG||{}, $=id=>document.getElementById(id);
 const PIX_KEY='rodriguesnrl@gmail.com';
-async function copyPixKey(){const feedback=$('pix-feedback');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(PIX_KEY);}else{const field=document.createElement('textarea');field.value=PIX_KEY;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw Error('Cópia automática indisponível.');}feedback.textContent='Chave PIX copiada. No aplicativo do banco, confira se o destinatário exibido é Nailson Rodrigues de Lima antes de confirmar.';feedback.classList.remove('error');}catch(e){feedback.textContent='Não foi possível copiar automaticamente. Selecione e copie a chave exibida acima: '+PIX_KEY;feedback.classList.add('error');}}
+async function copyPixKey(event){
+ if(event){event.preventDefault();event.stopPropagation();}
+ const feedback=$('pix-feedback'),button=$('copy-pix'),key=$('pix-key');
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(PIX_KEY);
+   feedback.textContent='Chave PIX copiada. No aplicativo do banco, confira o destinatário Nailson Rodrigues de Lima antes de confirmar.';
+   feedback.classList.remove('error');
+   button.textContent='Chave copiada';
+   return;
+  }
+  throw new Error('Clipboard API indisponível neste navegador.');
+ }catch(err){
+  feedback.textContent='Seu navegador não autorizou a cópia automática. Pressione e segure a chave para selecioná-la e copie pelo menu do Android.';
+  feedback.classList.add('error');
+  if(key){
+   key.setAttribute('role','textbox');
+   key.setAttribute('tabindex','0');
+   key.setAttribute('aria-label','Chave PIX. Pressione e segure para selecionar e copiar.');
+   try{
+    const range=document.createRange();range.selectNodeContents(key);
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+   }catch(_){}
+  }
+ }
+}
 const authConfig=c.firebase||{};
 const configured=authConfig.apiKey&&!authConfig.apiKey.includes('COLE_')&&authConfig.projectId&&authConfig.projectId!=='SEU_PROJETO';
 const version=c.version||'2026-10-28-v4';
@@ -200,7 +225,7 @@ function askTutor(){const query=$('ask-input').value.trim(),out=$('tutor-output'
 function renderTutorSuggestions(){const root=$('ask-suggestions');root.replaceChildren();const map={B1:['Qual a diferença entre Estado e governo?','O que é legitimidade?','Explique pluralismo'],C2:['Qual a diferença entre transparência ativa e passiva?','O que é acesso parcial?','O que é dado pessoal sensível?'],S2:['Qual a diferença entre monolito e microsserviços?','O que é Spring Boot?','Explique injeção de dependências']};for(const text of map[chosenTopic]||[]){const b=elem('button',text,'chip');b.type='button';b.onclick=()=>{$('ask-input').value=text;askTutor();};root.append(b);}}
 function askRandom(){const chips=[...$('ask-suggestions').querySelectorAll('button')];if(!chips.length)return;chips[Math.floor(Math.random()*chips.length)].click();}
 async function init(){
- $('copy-pix').onclick=copyPixKey;
+ $('copy-pix').addEventListener('click',copyPixKey);
  $('btn-demo').onclick=()=>$('demo').scrollIntoView({behavior:'smooth'});$('google').onclick=startGoogle;$('email-form').onsubmit=login;$('register').onclick=signup;$('logout').onclick=logout;$('refresh-license').onclick=loadAccount;
  $('accept-btn').onclick=acceptTerms;$('open-premium').onclick=showPremium;$('close-premium').onclick=()=>{$('premium-frame').hidden=true;$('premium-app').srcdoc='';$('premium-app').src='about:blank';};$('next-question').onclick=demoQuestion;$('next-card').onclick=()=>newCard(true);
  $('card-filter').onchange=()=>{deckSeen.clear();currentCard=null;$('study-output').replaceChildren();notice('Filtro atualizado. Toque em “Treinar flashcard” para iniciar.');};$('study-minutes').onchange=()=>{state.dailyMinutes=Number($('study-minutes').value);saveState();renderPlan();};
