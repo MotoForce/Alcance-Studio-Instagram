@@ -1,4 +1,4 @@
-# Passe para o Concurso — Tutor local 17.2
+# Passe para o Concurso — Tutor local 18.0
 
 - Auditoria confirmou tutor por recuperação textual e regras locais, sem LLM, sem consulta externa e com cobertura restrita à biblioteca demonstrativa.
 - Base ampliada para 86 conceitos em 9 trilhas temáticas.
