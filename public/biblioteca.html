@@ -63,16 +63,17 @@
 <script>
 (function(){'use strict';
 var DATA=JSON.parse(document.getElementById('data-json').textContent), T=DATA.topics,COURSE=DATA.course.topics,Q=DATA.questions,C=DATA.cards,E=DATA.expanded,QA=DATA.qa,DOSSIERS=JSON.parse(document.getElementById('intelligence-json').textContent),WORK=JSON.parse(document.getElementById('workshops-json').textContent);
-var BY={};T.forEach(function(t){BY[t.id]=t}); var savedKey='passe_cgu_v9_progress';
+var BY={};T.forEach(function(t){BY[t.id]=t}); var legacySavedKey='passe_cgu_v9_progress'; var savedKey='passe_concurso_v17_progress';
 var state={spec:'auditoria',daily:15,checks:{},history:{},flash:{},simulations:[],essay:{},accepted:false};
 function $ (id){return document.getElementById(id)}
 function escape(s){return String(s===undefined||s===null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeParse(raw){try{return JSON.parse(raw)}catch(e){return null}}
-function load(){var x=null;try{x=safeParse(localStorage.getItem(savedKey))}catch(e){} if(x&&typeof x==='object'&&!Array.isArray(x)){
+function load(){var x=null,migrated=false;try{x=safeParse(localStorage.getItem(savedKey));if(!x){x=safeParse(localStorage.getItem(legacySavedKey));migrated=!!x}}catch(e){} if(x&&typeof x==='object'&&!Array.isArray(x)){
  state.spec=['auditoria','dados','infra','sistemas'].indexOf(x.spec)>=0?x.spec:'auditoria';
  state.daily=[5,15,30,60].indexOf(Number(x.daily))>=0?Number(x.daily):15;
  ['checks','history','flash','essay'].forEach(function(k){if(x[k]&&typeof x[k]==='object'&&!Array.isArray(x[k]))state[k]=x[k]});
  if(Array.isArray(x.simulations))state.simulations=x.simulations.slice(-40);state.accepted=x.accepted===true;
+ if(migrated){try{localStorage.setItem(savedKey,JSON.stringify(state))}catch(e){}}
  }}
 var storageOK=true;function save(){try{localStorage.setItem(savedKey,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}}
 function allowed(t){return t.group==='basico'||t.group==='complementar'||t.group===state.spec}
@@ -212,7 +213,7 @@ function mentorSevenDays(){var top=studyPriority(),minutes=Number(state.daily)||
 function renderQA(){var cnt=QA.counts;$('qa-kpis').innerHTML=score([cnt.eixos,'Eixos mapeados'])+score([cnt.unidades_didaticas,'Unidades didáticas (inclui 52 novas)'])+score([cnt.questoes,'Exercícios didáticos'])+score([cnt.flashcards,'Cartões de revisão']);$('qa-checks').innerHTML=Object.keys(QA.checks).map(function(k){var v=QA.checks[k];return '<div class="qa-row"><span>'+escape(k)+'</span><span class="status '+(v?'good':'')+'">'+(v?'APROVADO':'PENDENTE')+'</span></div>'}).join('');$('qa-checks').insertAdjacentHTML('beforeend','<div class="qa-row"><span>Dossiês técnicos novos por eixo</span><span class="status good">26/26 presentes</span></div><div class="qa-row"><span>Validação pedagógica individual dos gabaritos</span><span class="status">PENDENTE</span></div>');$('qa-risks').innerHTML='<ul>'+QA.risks.map(function(x){return '<li>'+escape(x)+'</li>'}).join('')+'</ul><p class="muted">Distribuição editorial: '+escape(JSON.stringify(QA.quality))+'</p>'}
 function renderData(){$('store-status').textContent=storageOK?'Salvamento local disponível. Faça backup periodicamente.':'O navegador não permite salvar com segurança. Exporte os dados antes de fechar.';$('terms-accept').checked=state.accepted;$('terms-status').textContent=state.accepted?'Aceite registrado localmente neste navegador.':'Aceite ainda não registrado.'}
 function download(name,text){var blob=new Blob([text],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
-function backup(){download('passe_cgu_2026_backup.json',JSON.stringify({app:'Passe para o Concurso',version:13,exportedAt:new Date().toISOString(),state:state},null,2));$('storage-feedback').innerHTML='<div class="ok">Backup preparado. Confirme o recebimento do arquivo.</div>'}
+function backup(){download('passe_concurso_backup.json',JSON.stringify({app:'Passe para o Concurso',version:13,exportedAt:new Date().toISOString(),state:state},null,2));$('storage-feedback').innerHTML='<div class="ok">Backup preparado. Confirme o recebimento do arquivo.</div>'}
 function importBackup(f){if(!f)return;if(f.size>1000000){$('storage-feedback').innerHTML='<div class="bad">Arquivo muito grande.</div>';return}var reader=new FileReader();reader.onload=function(){var x=safeParse(reader.result);if(!x||x.app!=='Passe para o Concurso'||![9,10,11,12,13].includes(x.version)||!x.state||typeof x.state!=='object'){ $('storage-feedback').innerHTML='<div class="bad">Arquivo de backup incompatível.</div>';return}var y=x.state;state={spec:['auditoria','dados','infra','sistemas'].indexOf(y.spec)>=0?y.spec:'auditoria',daily:[5,15,30,60].indexOf(Number(y.daily))>=0?Number(y.daily):15,checks:{},history:{},flash:{},simulations:[],essay:{},accepted:y.accepted===true};
  if(y.checks&&typeof y.checks==='object')T.forEach(function(t){if(y.checks[t.id]===true)state.checks[t.id]=true});
  var qids={};Q.forEach(function(q){qids[q.id]=true});if(y.history&&typeof y.history==='object')Object.keys(y.history).slice(0,3000).forEach(function(k){var a=y.history[k];if(qids[k]&&a&&typeof a.correct==='boolean')state.history[k]={correct:a.correct,date:Number(a.date)||0,topic:String(a.topic||'').slice(0,4)}});
