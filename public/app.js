@@ -4,28 +4,27 @@ const PIX_KEY='rodriguesnrl@gmail.com';
 async function copyPixKey(event){
  if(event){event.preventDefault();event.stopPropagation();}
  const feedback=$('pix-feedback'),button=$('copy-pix'),key=$('pix-key');
+ if(!feedback||!button||!key)return;
+ button.disabled=true;
+ const original=button.textContent;
  try{
-  if(navigator.clipboard && window.isSecureContext){
+  if(navigator.clipboard&&window.isSecureContext){
    await navigator.clipboard.writeText(PIX_KEY);
-   feedback.textContent='Chave PIX copiada. No aplicativo do banco, confira o destinatário Nailson Rodrigues de Lima antes de confirmar.';
-   feedback.classList.remove('error');
-   button.textContent='Chave copiada';
-   return;
+  }else{
+   const field=document.createElement('textarea');
+   field.value=PIX_KEY;field.readOnly=true;field.setAttribute('aria-hidden','true');
+   field.style.cssText='position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0;font-size:16px;pointer-events:none';
+   document.body.appendChild(field);field.focus({preventScroll:true});field.select();field.setSelectionRange(0,field.value.length);
+   let copied=false;try{copied=document.execCommand('copy')===true;}finally{field.remove();}
+   if(!copied)throw new Error('O navegador bloqueou a operação de cópia.');
   }
-  throw new Error('Clipboard API indisponível neste navegador.');
- }catch(err){
-  feedback.textContent='Seu navegador não autorizou a cópia automática. Pressione e segure a chave para selecioná-la e copie pelo menu do Android.';
-  feedback.classList.add('error');
-  if(key){
-   key.setAttribute('role','textbox');
-   key.setAttribute('tabindex','0');
-   key.setAttribute('aria-label','Chave PIX. Pressione e segure para selecionar e copiar.');
-   try{
-    const range=document.createRange();range.selectNodeContents(key);
-    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-   }catch(_){}
-  }
- }
+  feedback.textContent='Solicitação de cópia concluída. Cole a chave no aplicativo do banco e confira o titular Nailson Rodrigues de Lima antes de confirmar.';
+  feedback.classList.remove('error');button.textContent='Chave copiada';
+ }catch(error){
+  feedback.textContent='Não foi possível copiar automaticamente neste navegador. A chave está logo acima: pressione e segure o endereço e escolha “Copiar”.';
+  feedback.classList.add('error');button.textContent='Tentar copiar novamente';
+  try{const range=document.createRange();range.selectNodeContents(key);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}catch(_){}
+ }finally{button.disabled=false;if(button.textContent===original)button.textContent=original;}
 }
 const authConfig=c.firebase||{};
 const configured=authConfig.apiKey&&!authConfig.apiKey.includes('COLE_')&&authConfig.projectId&&authConfig.projectId!=='SEU_PROJETO';
@@ -120,7 +119,7 @@ const OFFER_DEFS = [
 let publishedPlans=[];
 const currencyBRL=cents=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
 function validCheckout(link){try{const u=new URL(link);return u.protocol==='https:'&&u.hostname==='pay.kiwify.com.br'&&/^\/[a-zA-Z0-9_-]+\/?$/.test(u.pathname);}catch{return false;}}
-function renderPlans(){const container=$('product-list');container.replaceChildren();
+function renderPlans(){const container=$('product-list');if(!container)return;container.replaceChildren();
  for(const item of OFFER_DEFS){
   const p=publishedPlans.find(x=>x.offer_type===item.type && x.price_cents===item.price &&
    (item.type==='promo'?x.duration_days===15:x.duration_days===60) && validCheckout(x.checkout_url));
@@ -225,8 +224,11 @@ function askTutor(){const query=$('ask-input').value.trim(),out=$('tutor-output'
 function renderTutorSuggestions(){const root=$('ask-suggestions');root.replaceChildren();const map={B1:['Qual a diferença entre Estado e governo?','O que é legitimidade?','Explique pluralismo'],C2:['Qual a diferença entre transparência ativa e passiva?','O que é acesso parcial?','O que é dado pessoal sensível?'],S2:['Qual a diferença entre monolito e microsserviços?','O que é Spring Boot?','Explique injeção de dependências']};for(const text of map[chosenTopic]||[]){const b=elem('button',text,'chip');b.type='button';b.onclick=()=>{$('ask-input').value=text;askTutor();};root.append(b);}}
 function askRandom(){const chips=[...$('ask-suggestions').querySelectorAll('button')];if(!chips.length)return;chips[Math.floor(Math.random()*chips.length)].click();}
 async function init(){
- $('copy-pix').addEventListener('click',copyPixKey);
- $('btn-demo').onclick=()=>$('demo').scrollIntoView({behavior:'smooth'});$('google').onclick=startGoogle;$('email-form').onsubmit=login;$('register').onclick=signup;$('logout').onclick=logout;$('refresh-license').onclick=loadAccount;
+ const bind=(id,event,handler)=>{const el=$(id);if(el)el.addEventListener(event,handler);else console.warn('[Passe] Elemento opcional ausente:',id);};
+ const on=(id,event,handler)=>{const el=$(id);if(el)el[event]=handler;else console.warn('[Passe] Elemento opcional ausente:',id);};
+ bind('copy-pix','click',copyPixKey);
+ const demoButton=$('btn-demo');if(demoButton)demoButton.onclick=()=>$('demo')?.scrollIntoView({behavior:'smooth'});
+ on('google','onclick',startGoogle);on('email-form','onsubmit',login);on('register','onclick',signup);on('logout','onclick',logout);on('refresh-license','onclick',loadAccount);
  $('accept-btn').onclick=acceptTerms;$('open-premium').onclick=showPremium;$('close-premium').onclick=()=>{$('premium-frame').hidden=true;$('premium-app').srcdoc='';$('premium-app').src='about:blank';};$('next-question').onclick=demoQuestion;$('next-card').onclick=()=>newCard(true);
  $('card-filter').onchange=()=>{deckSeen.clear();currentCard=null;$('study-output').replaceChildren();notice('Filtro atualizado. Toque em “Treinar flashcard” para iniciar.');};$('study-minutes').onchange=()=>{state.dailyMinutes=Number($('study-minutes').value);saveState();renderPlan();};
  $('export-progress').onclick=exportProgress;$('import-progress').onchange=e=>importProgress(e.target.files[0]);$('reset-progress').onclick=resetProgress;$('ask-btn').onclick=askTutor;$('ask-random').onclick=askRandom;
@@ -236,4 +238,4 @@ async function init(){
  catch(e){msg('Biblioteca demonstrativa indisponível: '+e.message,true);}
  paintAccount();paintLicense();loadPlans();if(configured)await initAuth();else msg('Conteúdo disponível gratuitamente. A autenticação é opcional.');
 }
-init();
+init().catch(error=>{console.error('[Passe] Falha crítica na inicialização:',error);const alert=$('system-alert');if(alert){alert.textContent='O aplicativo encontrou um erro ao iniciar. Atualize a página; se persistir, informe o suporte.';alert.className='msg error';}});
