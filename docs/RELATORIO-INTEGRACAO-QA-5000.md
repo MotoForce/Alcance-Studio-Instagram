@@ -2,27 +2,38 @@
 
 **Branch:** `audit/18.0-qa-integral`  
 **Data:** 13/12/2026  
-**Meta:** 5.000 questões totais.
+**Meta:** 5.000 questões totais.  
+**Execução CI:** [QA integral — execução aprovada](https://github.com/MotoForce/passe-para-o-concurso/actions/runs/49070276929)
 
-## Resultado esperado após execução do build
-- Base original: **2.000 questões**, PCC-0001 a PCC-2000.
-- Expansão: **3.000 questões**, PCC-2001 a PCC-5000.
-- Banco final: **5.000 questões**.
-- 26 eixos representados.
-- 2.080 flashcards originais, mapas, aulas, fontes e demais metadados preservados.
-- IDs sequenciais e únicos; duplicidade textual normalizada bloqueia a integração.
+## Resultado
+- Questões originais preservadas: **2.000** (PCC-0001 a PCC-2000).
+- Questões novas integradas no build: **3.000** (PCC-2001 a PCC-5000).
+- Total final: **5.000 questões**.
+- IDs únicos e contínuos: **5.000**.
+- Eixos temáticos: **26**, todos representados.
+- Duplicidade literal após normalização Unicode: **0**.
+- Flashcards originais: **2.080**, preservados.
+- Mapas, aulas, conteúdo expandido, fontes e metadados existentes: preservados.
 
-## Lotes incluídos
+## Distribuição editorial
 - Lote 01: 52 questões.
 - Lote 02: 993 questões.
 - Lote 03: 993 questões.
 - Lote 04: 962 questões.
+- Gabaritos no conjunto integrado: 2.718 itens corretos e 2.282 itens incorretos (balanceamento do atributo booleano, não avaliação de qualidade).
+- Todos os 3.000 itens novos permanecem em `rascunho_pendente_revisao`.
 
-## Execução técnica
-O script `scripts/integrar-expansao-5000.mjs` integra os lotes durante o build/deploy, valida estrutura, IDs, eixos, duplicidade e status, e é idempotente. O QA `scripts/qa-expansao-20k.mjs` bloqueia o pacote se a base não tiver exatamente 5.000 itens.
+## QA automatizado aprovado
+O workflow executou com sucesso:
+1. Integração dos quatro lotes.
+2. Verificação de idempotência (segunda execução sem duplicar itens).
+3. Verificação de sintaxe dos scripts de integração e QA, Worker e app.
+4. QA da expansão: total, IDs, sequência, eixos, campos essenciais, tipos de gabarito, status e duplicidade normalizada.
+5. QA inteligente da biblioteca: JSON, menus/painéis, IDs de elementos, questões, flashcards e metadados.
+6. Verificação de pacote: configuração do Worker, assets, navegação, PIX, versão 18.0 e cache PWA dos quatro lotes.
 
-## Limitação editorial
-As 3.000 novas questões permanecem em `rascunho_pendente_revisao`. QA estrutural e lexical não prova correção pedagógica, jurídica, normativa ou técnica de cada gabarito. Revisão por especialistas, confronto com edital e homologação permanecem pendentes.
+## Limites e pendências editoriais
+As 3.000 novas questões permanecem com status `rascunho_pendente_revisao`. QA estrutural e lexical não prova correção pedagógica, jurídica, normativa ou técnica de cada gabarito. Revisão individual por especialistas, confronto com edital e bibliografia, atualização normativa e homologação permanecem pendentes. O próprio relatório QA da biblioteca registra limitações similares para itens da base original.
 
 ## Publicação
-Nenhum merge ou deploy foi realizado nesta etapa. A integração ocorre no build controlado da branch e deve passar pela execução dos workflows antes de qualquer promoção à produção.
+As correções estão na branch de auditoria. Não houve merge na branch principal nem deploy em produção. A execução CI aprovada valida o build/teste da branch, não o comportamento visual em produção.
