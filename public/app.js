@@ -4,22 +4,41 @@ const PIX_KEY='rodriguesnrl@gmail.com';
 async function copyPixKey(event){
  if(event){event.preventDefault();event.stopPropagation();}
  const feedback=$('pix-feedback'),button=$('copy-pix'),key=$('pix-key');
+ const original=button?button.textContent:'Copiar chave PIX';
+ const show=(message,error)=>{
+  if(feedback){feedback.textContent=message;feedback.classList.toggle('error',!!error);}
+  if(button){button.textContent=error?original:'Chave copiada';}
+ };
  try{
+  // Clipboard API: caminho preferencial em HTTPS e navegadores modernos.
   if(navigator.clipboard && window.isSecureContext){
    await navigator.clipboard.writeText(PIX_KEY);
-   feedback.textContent='Chave PIX copiada. No aplicativo do banco, confira o destinatário Nailson Rodrigues de Lima antes de confirmar.';
-   feedback.classList.remove('error');
-   button.textContent='Chave copiada';
+   show('Chave PIX copiada. Confira o destinatário Nailson Rodrigues de Lima no aplicativo do banco antes de pagar.',false);
    return;
   }
-  throw new Error('Clipboard API indisponível neste navegador.');
+  // Fallback para navegadores móveis que não expõem navigator.clipboard.
+  const field=document.createElement('textarea');
+  field.value=PIX_KEY;
+  field.setAttribute('readonly','');
+  field.setAttribute('aria-hidden','true');
+  field.style.position='fixed';field.style.top='0';field.style.left='-9999px';
+  field.style.width='1px';field.style.height='1px';field.style.opacity='0';
+  document.body.appendChild(field);
+  field.focus({preventScroll:true});field.select();field.setSelectionRange(0,field.value.length);
+  let copied=false;
+  try{copied=document.execCommand('copy');}catch(_){copied=false;}
+  field.remove();
+  if(copied){
+   show('Chave PIX copiada. Confira o destinatário Nailson Rodrigues de Lima no aplicativo do banco antes de pagar.',false);
+   return;
+  }
+  throw new Error('O navegador bloqueou a cópia automática.');
  }catch(err){
-  feedback.textContent='Seu navegador não autorizou a cópia automática. Pressione e segure a chave para selecioná-la e copie pelo menu do Android.';
-  feedback.classList.add('error');
+  show('Não foi possível copiar automaticamente. Toque e segure a chave PIX abaixo para selecioná-la e use Copiar.',true);
   if(key){
-   key.setAttribute('role','textbox');
    key.setAttribute('tabindex','0');
-   key.setAttribute('aria-label','Chave PIX. Pressione e segure para selecionar e copiar.');
+   key.setAttribute('role','textbox');
+   key.setAttribute('aria-label','Chave PIX para copiar manualmente');
    try{
     const range=document.createRange();range.selectNodeContents(key);
     const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);

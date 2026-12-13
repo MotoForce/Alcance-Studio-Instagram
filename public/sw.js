@@ -1,8 +1,8 @@
-/* Passe para o Concurso PWA v18.1.1 • Firebase — © 2026 Nailson Rodrigues de Lima.
+/* Passe para o Concurso PWA v18.1.2 • Firebase — © 2026 Nailson Rodrigues de Lima.
  * Cache estritamente publico. NUNCA interceptar /api/, tokens ou Premium.
  */
 'use strict';
-const CACHE = 'passe-multiconcursos-v18-1-1-native-tutor-editorial-qa';
+const CACHE = 'passe-multiconcursos-v18-1-2-pix-copy-fallback';
 const PREFIX = 'passe-public-';
 const SHELL = [
  '/', '/index.html', '/style.css', '/app.js', '/config.js', '/pwa.js',
