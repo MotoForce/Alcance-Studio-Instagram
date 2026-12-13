@@ -1,22 +1,14 @@
-PASSE PARA O CONCURSO 17.0 — PACOTE UNIFICADO
+PASSE PARA O CONCURSO 18.1.3 — PUBLICAÇÃO CLOUDFLARE
 
-PUBLICAÇÃO COM UM ÚNICO ACIONAMENTO NO GITHUB ACTIONS
+1. Extraia TODO o conteúdo deste ZIP na raiz do repositório GitHub, substituindo os arquivos antigos. A pasta .github precisa ser enviada junto. Não coloque o conteúdo dentro de outra pasta.
+2. Confirme que a branch de produção é main e que o workflow .github/workflows/deploy-cloudflare.yml aparece em Actions.
+3. Em Settings > Secrets and variables > Actions, mantenha CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID cadastrados. Nunca coloque esses valores no código.
+4. Em Actions, execute “Publicar Passe para o Concurso 18.1.3” com Run workflow. Aguarde validação e deploy concluírem com sucesso.
+5. Abra o endereço do Worker em uma aba anônima e confira “Edição 18.1.3”, rodapé “Versão 18.1.3” e /api/health retornando version 18.1.3.
+6. Teste o botão PIX. O service worker novo atualiza automaticamente, remove caches antigos com o prefixo correto e prioriza a rede para HTML, JS, CSS e configuração.
 
-1. Envie TODO o conteúdo deste ZIP para a RAIZ do repositório GitHub (incluindo a pasta oculta .github). Não coloque os arquivos dentro de uma subpasta.
-2. Configure uma única vez em Settings > Secrets and variables > Actions os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
-3. Abra Actions > Publicar Passe para o Concurso 17.0 > Run workflow. O fluxo instala dependências, executa npm test, executa npm run verificar e só então publica com Wrangler.
-4. Depois da primeira configuração, cada push na branch main também executará validação e publicação automaticamente.
+IMPORTANTE: enviar o ZIP ao GitHub não publica sozinho se o push for feito em outra branch, se os arquivos forem colocados dentro de subpasta, ou se o workflow não executar. O deploy só é confirmado quando a execução do GitHub Actions termina com sucesso e /api/health informa 18.1.3.
 
 CONFIGURAÇÃO PRESERVADA
-- Worker: passe-para-o-concurso
-- D1 binding: DB (banco existente)
-- KV binding: PREMIUM_KV (namespace existente)
-- O workflow NÃO cria banco/namespace e NÃO executa migrações D1 automaticamente.
-
-SEGURANÇA
-- Nunca coloque CLOUDFLARE_API_TOKEN no código, ZIP ou mensagens. Cadastre-o somente como GitHub Actions Secret.
-- Use token da conta correta, com permissões necessárias para Workers, D1 e KV.
-- O workflow altera a versão de produção. Confira o repositório antes de clicar em Run workflow.
-
-LIMITAÇÃO
-O fluxo automatiza validação e deploy, mas não substitui testes funcionais pós-publicação no site. O deploy ainda não foi executado por este pacote.
+Worker: passe-para-o-concurso | Assets: ./public | D1: DB | KV: PREMIUM_KV
+O workflow não executa migrações D1 automaticamente.

@@ -1,29 +1,11 @@
-PASSE PARA O CONCURSO 18.0 — MULTICONCURSOS E ACESSO INTEGRAL
-Copyright © 2026 Nailson Rodrigues de Lima
+PASSE PARA O CONCURSO 18.1.3
 
-OBJETIVO
-Plataforma independente, gratuita e multiconcursos. O conteúdo completo de estudos está publicado em public/biblioteca.html e pode ser acessado sem login, licença, pagamento, assinatura ou aceite comercial.
+Este pacote contém o projeto Cloudflare Workers completo. Leia PUBLICAR_COM_UM_CLIQUE.txt antes de publicar.
 
-O QUE FOI ALTERADO
-- Removida a associação editorial a concurso/órgão específico.
-- Conteúdo transversal ampliado para Português, Constitucional, Administrativo, Raciocínio Lógico, Informática/Segurança Digital e Administração Pública/Orçamento/Políticas Públicas.
-- Biblioteca completa publicada como ativo público.
-- Autenticação é opcional e não bloqueia o conteúdo educacional.
-- Apoio PIX é voluntário e não concede benefícios.
-- O conteúdo Premium antigo foi tornado público por decisão do titular; não coloque dados pessoais, tokens ou segredos em public/.
+Mudanças desta edição:
+- Atualização do Service Worker: ativação automática, remoção dos caches antigos com prefixo correto e atualização pela rede dos arquivos essenciais.
+- Cache de HTML, JavaScript, CSS e configuração não deve manter silenciosamente a edição antiga enquanto há conexão.
+- PIX: cópia pela Clipboard API, fallback legado e seleção manual visível quando o navegador bloquear a cópia.
+- Versão alinhada em capa, rodapé, configuração, pacote, Worker e workflow.
 
-IMPLANTAÇÃO CLOUDFLARE
-1. Faça backup da publicação atual.
-2. Extraia este ZIP no ambiente de implantação.
-3. Confira wrangler.jsonc: Worker passe-para-o-concurso, D1 DB e KV PREMIUM_KV estão configurados com os identificadores fornecidos pelo titular.
-4. Instale dependências: npm install
-5. Autentique: npx wrangler login
-6. Valide localmente: npm test e npm run verificar
-7. Se for atualizar também as rotas de API/Worker, confira previamente o estado do D1 e aplique somente migrações ainda não aplicadas. Não recrie banco nem namespace.
-8. Publique com npx wrangler deploy após backup e revisão final.
-
-OBSERVAÇÕES
-- O acesso gratuito à biblioteca não depende do backend D1/KV. Esses vínculos permanecem configurados para compatibilidade com os recursos de serviço existentes.
-- As rotas antigas de licença/Kiwify não são usadas para controlar o acesso à biblioteca pública. Não habilite vendas ou checkout.
-- O material é uma base didática transversal, não um edital completo de todas as carreiras. Conferir sempre o edital, legislação e fontes oficiais vigentes.
-- Não há homologação de produção neste pacote. A implantação, domínio, PWA em produção e integrações externas ainda precisam ser testados após o deploy.
+O QA local não equivale a teste real em Android nem confirma publicação. Confirme o deploy e teste no endereço de produção.

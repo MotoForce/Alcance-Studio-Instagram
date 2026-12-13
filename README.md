@@ -1,4 +1,4 @@
-# Passe para o Concurso — 18.1.2
+# Passe para o Concurso — 18.1.3
 
 Plataforma independente de preparação gratuita e multiconcursos. O conteúdo educacional público é servido a partir de `public/`; o Worker Cloudflare trata as rotas `/api/*`.
 
@@ -19,7 +19,7 @@ O workflow usa apenas referências `${{ secrets.NOME }}`. Nunca coloque o valor 
 
 1. Configure os dois secrets acima.
 2. Confira os bindings D1/KV em `wrangler.jsonc` e confirme que pertencem à conta/projeto corretos.
-3. Faça push para `main` ou execute manualmente **Actions → Publicar Passe para o Concurso 18.1.2 → Run workflow**.
+3. Faça push para `main` ou execute manualmente **Actions → Publicar Passe para o Concurso 18.1.3 → Run workflow**.
 4. Só considere publicado depois de a execução terminar com sucesso e o endereço de produção ser testado.
 
 ## Desenvolvimento e QA
@@ -46,5 +46,5 @@ npm run dev
 Não configure GitHub Pages simultaneamente como segunda publicação de produção. Para evitar versões divergentes, use a Cloudflare Workers como origem oficial e mantenha o GitHub como repositório/CI. O domínio antigo do GitHub Pages deve ser redirecionado ou desativado após validar a nova origem.
 
 
-## Tutor nativo adaptativo 18.1.2
+## Tutor nativo adaptativo 18.1.3
 Consulte `docs_TUTOR_LOCAL_18_1_1.md`. O tutor usa recuperação local e regras transparentes; não é um LLM nem consulta serviços externos.
