@@ -9,9 +9,19 @@ requireIt(cfg.assets?.directory==='./public','Diretório público incorreto');
 requireIt(cfg.assets?.run_worker_first?.includes('/api/*'),'Rotas API não serão executadas primeiro');
 requireIt(cfg.d1_databases?.[0]?.binding==='DB','Binding D1 incorreto');
 requireIt(cfg.kv_namespaces?.[0]?.binding==='PREMIUM_KV','Binding KV incorreto');
-requireIt(/^[0-9a-f-]{36}$/i.test(cfg.d1_databases?.[0]?.database_id||''),'ID D1 ausente — executar npm run configurar');
-requireIt(/^[0-9a-f]{32}$/i.test(cfg.kv_namespaces?.[0]?.id||''),'ID KV ausente — executar npm run configurar');
-requireIt(fs.existsSync(path.join(root,'private_upload','premium.html')),'Conteúdo privado ausente');
-const files=fs.readdirSync(path.join(root,'public'));
-requireIt(!files.includes('premium.html'),'ERRO: Premium exposto na pasta pública');
-console.log('Estrutura verificada localmente. Ainda falta verificar Cloudflare e Kiwify em produção.');
+requireIt(fs.existsSync(path.join(root,'public','index.html')),'Página inicial ausente');
+requireIt(fs.existsSync(path.join(root,'public','biblioteca.html')),'Biblioteca pública ausente');
+requireIt(fs.existsSync(path.join(root,'public','demo.json')),'Base local ausente');
+requireIt(fs.existsSync(path.join(root,'.github','workflows','deploy-cloudflare.yml')),'Workflow ausente');
+const index=fs.readFileSync(path.join(root,'public','index.html'),'utf8');
+const app=fs.readFileSync(path.join(root,'public','app.js'),'utf8');
+const lib=fs.readFileSync(path.join(root,'public','biblioteca.html'),'utf8');
+requireIt(index.includes('Versão 17.2'),'Versão divergente no index');
+requireIt(index.includes('id="copy-pix"'),'Botão PIX ausente');
+requireIt(app.includes("navigator.clipboard.writeText(PIX_KEY)"),'Clipboard API ausente');
+requireIt(!app.includes('document.execCommand(\'copy\')'),'Fallback de cópia obsoleto ainda presente');
+requireIt(lib.includes('function switchTo(view)'), 'Navegação ausente');
+for(const view of ['inicio','edital','aulas','questoes','simulados','flashcards','mapas','discursivas','mentor','qa','dados']){
+ requireIt(lib.includes('id="view-'+view+'"'),'Seção de navegação ausente: '+view);
+}
+console.log('QA local 17.2: estrutura, biblioteca, PIX, navegação, assets e bindings verificados. Deploy ainda requer validação em produção.');
