@@ -4,7 +4,7 @@
  * Nunca colocar chaves privadas, segredo OAuth, tokens de pagamento ou credenciais Kiwify aqui.
  */
 window.PASSE_CONFIG = {
-  appVersion: "18.0.3",
+  appVersion: "18.1.1",
   firebase: {
     apiKey: "AIzaSyDFDinosexP8HRxkGmqR59XB4u6waa_26o",
     authDomain: "passe-para-o-concurso-61ab4.firebaseapp.com",
