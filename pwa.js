@@ -1,4 +1,4 @@
-/* Passe para o Concurso — inicialização PWA v18.1.5.
+/* Passe para o Concurso — inicialização PWA v18.2.0.
  * Instalação é uma ação iniciada pelo usuário; não altera licenças.
  */
 (() => {

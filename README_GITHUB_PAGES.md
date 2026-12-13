@@ -1,4 +1,4 @@
-# Passe para o Concurso — GitHub Pages 18.1.5
+# Passe para o Concurso — GitHub Pages 18.2.0
 
 Pacote estático preparado a partir da pasta `public/` do pacote 18.1.4. Os arquivos desta pasta devem ser enviados para a **raiz** do repositório publicado pelo GitHub Pages.
 
@@ -31,3 +31,11 @@ O `app.js` original atribuía `onclick` a `#btn-demo`, elemento inexistente no `
 ## Validação
 
 Este pacote foi verificado localmente quanto a integridade ZIP, sintaxe JavaScript, existência de arquivos referenciados, consistência da versão e ausência de caminhos absolutos no manifesto/Service Worker. A homologação final exige publicação no repositório e teste em navegador Android.
+
+
+### Acesso ao apoio voluntário (18.2.0)
+A seção PIX permanece na página inicial (`#apoie`). Há atalhos “Apoiar via PIX” na área principal e no rodapé. A chave e o QR Code não foram removidos.
+
+
+## Expansão pedagógica 18.2.0
+Inclui 3.274 exercícios, 2.132 flashcards e 78 aprofundamentos. Os 104 exercícios e 26 aprofundamentos novos têm revisão humana especializada pendente; consulte RELATORIO_CONTEUDO_QA_18.2.0.txt.
