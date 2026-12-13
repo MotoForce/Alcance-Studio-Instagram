@@ -27,6 +27,9 @@ requireIt(index.includes('id="copy-pix"'),'Botão PIX ausente');
 requireIt(app.includes("navigator.clipboard.writeText(PIX_KEY)"),'Clipboard API ausente');
 requireIt(!app.includes('document.execCommand(\'copy\')'),'Fallback de cópia obsoleto ainda presente');
 requireIt(lib.includes('function switchTo(view)'), 'Navegação ausente');
+requireIt(lib.includes('document.addEventListener(\'click\''), 'Delegação global de navegação ausente');
+requireIt(lib.includes("button.addEventListener('click'"), 'Fallback direto dos menus ausente');
+requireIt(lib.includes("target.prepend(notice)"), 'Tratamento de falha na renderização ausente');
 requireIt(!lib.includes("órgãos públicos:1"), 'Chave com espaço sem aspas no índice do tutor');
 requireIt(lib.includes("'órgãos públicos':1"), 'Índice do tutor com chave textual corrigida');
 const navViews=[...lib.matchAll(/class="[^"]*\\bnavbtn\\b[^"]*"[^>]*data-view="([^"]+)"/g)].map(m=>m[1]);
@@ -35,4 +38,4 @@ for(const view of navViews) requireIt(lib.includes('id="view-'+view+'"'), 'Menu 
 for(const view of ['inicio','edital','aulas','questoes','simulados','flashcards','mapas','discursivas','mentor','qa','dados']){
  requireIt(lib.includes('id="view-'+view+'"'),'Seção de navegação ausente: '+view);
 }
-console.log('QA local 18.0: estrutura, biblioteca, PIX, navegação, assets e bindings verificados. Deploy ainda requer validação em produção.');
+console.log('QA local 18.0.1: sintaxe, estrutura, PIX, navegação delegada/direta, seções, assets e bindings verificados. Testes visuais e deploy ainda requerem validação em produção.');
