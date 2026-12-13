@@ -1,1 +1,39 @@
 
+name: Publicar Passe para o Concurso 18.0.2
+'on':
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'src/**'
+      - 'wrangler.jsonc'
+      - 'package.json'
+      - 'scripts/**'
+      - '.github/workflows/deploy-cloudflare.yml'
+permissions:
+  contents: read
+concurrency:
+  group: passe-concurso-production
+  cancel-in-progress: false
+jobs:
+  validar-e-publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependências
+        run: npm install
+      - name: Validar sintaxe e scripts
+        run: npm test
+      - name: Validar pacote e navegação
+        run: npm run verificar
+      - name: Publicar na Cloudflare
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
