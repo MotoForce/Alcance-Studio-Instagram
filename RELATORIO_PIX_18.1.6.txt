@@ -1,0 +1,10 @@
+PASSE PARA O CONCURSO — 18.1.6
+Correção de acesso ao PIX no GitHub Pages
+
+- Mantida a seção de apoio voluntário `#apoie` no index.html.
+- Incluído atalho “Apoiar via PIX” na área principal e no rodapé.
+- Mantidos a chave PIX, o botão de cópia, o feedback e o QR Code existentes.
+- Atualizados identificadores de versão e cache PWA para 18.1.6.
+
+Verificações locais: presença dos elementos PIX, destinos dos atalhos, referências a arquivos locais e sintaxe JavaScript.
+Não representa teste de cópia em navegador Android nem deploy no GitHub Pages.

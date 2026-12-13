@@ -1,8 +1,8 @@
-/* Passe para o Concurso — GitHub Pages PWA 18.1.5.
+/* Passe para o Concurso — GitHub Pages PWA 18.1.6.
  * Cache relativo ao escopo; não intercepta APIs externas nem requisições não GET.
  */
 'use strict';
-const CACHE='passe-pages-v18-1-5';
+const CACHE='passe-pages-v18-1-6';
 const BASE=self.registration.scope;
 const FILES=['./','./index.html','./style.css','./app.js','./config.js','./pwa.js','./demo.json','./biblioteca.html','./brand.webp','./pix-qr.png','./manifest.webmanifest','./contrato.html','./privacidade.html','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 const URLS=FILES.map(x=>new URL(x,BASE).href);

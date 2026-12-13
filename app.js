@@ -114,7 +114,7 @@ async function acceptTerms(){if(!currentUser)return msg('Faça login para regist
 async function showPremium(){
   const frame=$('premium-frame'), app=$('premium-app');
   app.removeAttribute('srcdoc');
-  app.src='./biblioteca.html?v=18.1.5';
+  app.src='./biblioteca.html?v=18.1.6';
   frame.hidden=false;
   frame.scrollIntoView({behavior:'smooth'});
   msg('Biblioteca completa aberta. Todo o conteúdo está disponível gratuitamente, sem licença ou pagamento.');
