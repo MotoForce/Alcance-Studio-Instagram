@@ -1,6 +1,6 @@
 {
   "name": "passe-para-o-concurso-cloudflare",
-  "version": "18.0.3",
+  "version": "18.1.1",
   "private": true,
   "description": "Cloudflare Workers + D1 + KV + Firebase + Kiwify para Passe para o Concurso",
   "type": "module",
