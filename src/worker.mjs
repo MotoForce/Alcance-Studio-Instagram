@@ -149,7 +149,7 @@ export default {async fetch(req,env){
  const path=u.pathname;
  if(req.method==='OPTIONS')return new Response(null,{status:204});
  try{
-   if(path==='/api/health')return respond({ok:true,service:'Passe para o Concurso',version:'18.1.1'});
+   if(path==='/api/health')return respond({ok:true,service:'Passe para o Concurso',version:'18.1.2'});
    if(path==='/api/webhook/kiwify')return req.method==='POST'?await kiwify(req,env,u):error('Método não permitido',405);
    if(path==='/api/catalog'){
      const out=await env.DB.prepare('SELECT product_id,name,duration_days,duration_months,offer_type,price_cents,checkout_url FROM products WHERE active=1 AND sales_enabled=1 AND offer_type IS NOT NULL ORDER BY price_cents').all();
