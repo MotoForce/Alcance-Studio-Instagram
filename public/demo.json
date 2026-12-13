@@ -1,0 +1,1031 @@
+{
+  "topics": [
+    {
+      "id": "B1",
+      "title": "Estado, democracia, direitos e ciência política",
+      "concepts": [
+        {
+          "title": "Estado",
+          "detail": "Organização política com território, povo e poder soberano; distingue-se dos governos que são transitórios.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Governo",
+          "detail": "Conjunto de dirigentes e decisões políticas que conduz o Estado durante determinado período.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Legitimidade",
+          "detail": "Reconhecimento social da autoridade; não se reduz à existência formal de competência legal.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Interesse público",
+          "detail": "Finalidades coletivas sujeitas a direitos, princípios constitucionais, escolhas democráticas e prestação de contas.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Pluralismo",
+          "detail": "Diversidade de interesses e visões; exige mediação de conflitos e respeito à participação política.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Soberania",
+          "detail": "Poder supremo do Estado no plano interno e independência no plano externo, exercidos dentro dos limites constitucionais e do direito internacional.",
+          "caveat": "Não significa poder ilimitado: a Constituição organiza e limita o exercício do poder.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Separação de poderes",
+          "detail": "Distribuição funcional entre Legislativo, Executivo e Judiciário, com independência e harmonia e mecanismos de freios e contrapesos.",
+          "caveat": "Separação não equivale a isolamento: existem funções típicas e atípicas previstas no ordenamento.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Democracia representativa e participativa",
+          "detail": "Na representativa, cidadãos escolhem representantes; na participativa, também atuam por instrumentos institucionais de participação direta e controle social.",
+          "caveat": "Uma modalidade não elimina a outra; podem coexistir.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Legitimidade política",
+          "detail": "Reconhecimento social e institucional de que o exercício do poder é justificável e aceitável segundo regras e valores compartilhados.",
+          "caveat": "Legalidade formal e legitimidade política se relacionam, mas não são conceitos idênticos.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Accountability",
+          "detail": "Dever de prestar contas, explicar decisões e sujeitar agentes e instituições a consequências e controle.",
+          "caveat": "Transparência é condição importante, mas não substitui responsabilização efetiva.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Transparência, ouvidoria e participação social",
+      "concepts": [
+        {
+          "title": "Transparência ativa",
+          "detail": "Divulgação proativa de informações de interesse coletivo, independentemente de pedido individual.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Transparência passiva",
+          "detail": "Atendimento a pedidos de informação, com prazos, hipóteses legais e possibilidade de recurso.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Regra de publicidade",
+          "detail": "O acesso é regra; restrições exigem fundamento legal e justificação compatível.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Dado pessoal sensível",
+          "detail": "Categoria especialmente protegida pela LGPD, não equivalente a todo dado confidencial.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Acesso parcial",
+          "detail": "Pode permitir entregar a parte pública de documento preservando trechos legalmente protegidos.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Acesso à informação",
+          "detail": "Direito de obter informações públicas, observadas hipóteses legais de sigilo, proteção de dados pessoais e procedimentos de recurso.",
+          "caveat": "Publicidade é regra e sigilo é exceção justificada nos termos legais.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Dado pessoal e dado sensível",
+          "detail": "Dado pessoal identifica ou pode identificar pessoa natural; dado pessoal sensível integra categorias especiais e exige proteção reforçada.",
+          "caveat": "Nem todo dado pessoal é sensível; dado anonimizado exige avaliação do risco de reversão.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Ouvidoria",
+          "detail": "Canal institucional para receber manifestações, encaminhar demandas e produzir informação para melhoria dos serviços públicos.",
+          "caveat": "Ouvidoria não substitui automaticamente corregedoria, auditoria ou instância recursal.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Controle social",
+          "detail": "Participação da sociedade no acompanhamento, avaliação e fiscalização de políticas e serviços públicos.",
+          "caveat": "Exige informação compreensível, canais acessíveis e retorno institucional.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Transparência e privacidade",
+          "detail": "A divulgação de informação pública deve ser conciliada com proteção de dados pessoais, necessidade, finalidade e base legal aplicável.",
+          "caveat": "A presença de dado pessoal não implica sempre sigilo integral; avaliar acesso parcial e tarjamento.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Arquitetura e integração de sistemas",
+      "concepts": [
+        {
+          "title": "Monolito",
+          "detail": "Aplicação implantada como unidade, cuja modularidade ainda pode ser bem estruturada.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Microsserviços",
+          "detail": "Serviços independentes aumentam autonomia, mas também complexidade distribuída.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Eventos",
+          "detail": "Arquitetura publica ocorrências para consumidores desacoplados com atenção à consistência.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Spring Boot",
+          "detail": "Simplifica configuração e execução de aplicações Spring com convenções e inicialização.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Injeção de dependências",
+          "detail": "Fornece colaboradores externamente, reduzindo acoplamento à construção concreta.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "API",
+          "detail": "Interface contratual que permite que sistemas troquem dados ou solicitem operações por regras definidas.",
+          "caveat": "API não é sinônimo de banco de dados nem garante, por si só, segurança ou interoperabilidade.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Acoplamento e coesão",
+          "detail": "Acoplamento mede dependência entre módulos; coesão mede quanto as responsabilidades internas de um módulo se relacionam.",
+          "caveat": "Em geral, busca-se baixo acoplamento e alta coesão.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Mensageria assíncrona",
+          "detail": "Comunicação em que produtor e consumidor trocam mensagens sem exigir resposta imediata no mesmo fluxo.",
+          "caveat": "Pode aumentar resiliência, mas requer tratar duplicidade, ordem, reprocessamento e falhas.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Observabilidade",
+          "detail": "Capacidade de inferir o estado interno de um sistema por logs, métricas e traces.",
+          "caveat": "Monitoramento alerta sobre condições conhecidas; observabilidade ajuda a investigar comportamentos não previstos.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Idempotência",
+          "detail": "Propriedade pela qual repetir uma operação produz o mesmo efeito final que executá-la uma vez.",
+          "caveat": "É essencial em retentativas de APIs e processamento de eventos; deve ser implementada explicitamente.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Língua Portuguesa e interpretação de textos",
+      "concepts": [
+        {
+          "title": "Ideia central",
+          "detail": "Identifique a tese ou informação principal do texto, distinguindo-a de exemplos e detalhes.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Inferência",
+          "detail": "Conclusão apoiada em pistas textuais; não confunda inferência válida com opinião pessoal.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Coesão",
+          "detail": "Mecanismos linguísticos que conectam partes do texto, como pronomes, conjunções e substituições.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Coerência",
+          "detail": "Compatibilidade lógica e temática entre as ideias apresentadas.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Pontuação",
+          "detail": "Sinais de pontuação organizam a estrutura sintática e podem alterar relações de sentido.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Coesão textual",
+          "detail": "Articulação linguística entre partes do texto por mecanismos como referenciação, substituição, elipse e conectores.",
+          "caveat": "Coesão é mecanismo de ligação; coerência diz respeito à construção global de sentido.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Coerência textual",
+          "detail": "Compatibilidade lógica e semântica entre ideias, contexto, conhecimento pressuposto e finalidade comunicativa.",
+          "caveat": "Um texto pode conter conectores e ainda assim ser incoerente.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Inferência textual",
+          "detail": "Conclusão que o leitor constrói a partir de pistas explícitas e implícitos autorizados pelo texto.",
+          "caveat": "Não confundir inferência sustentada com extrapolação ou opinião.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Pressuposto e subentendido",
+          "detail": "Pressuposto tende a ser acionado por marcas linguísticas; subentendido depende mais do contexto e da intenção comunicativa.",
+          "caveat": "A interpretação deve considerar contexto, não apenas uma palavra isolada.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Conectores argumentativos",
+          "detail": "Expressões que indicam relações como causa, consequência, oposição, concessão, condição e conclusão.",
+          "caveat": "O valor do conector depende da relação que estabelece no período e no texto.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "Direito Constitucional — fundamentos gerais",
+      "concepts": [
+        {
+          "title": "Constituição",
+          "detail": "Norma fundamental que organiza o Estado, distribui competências e reconhece direitos e garantias.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Direitos fundamentais",
+          "detail": "Direitos e garantias constitucionais que limitam o poder e protegem pessoas e coletividades.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Organização do Estado",
+          "detail": "Estrutura federativa, entes, autonomia e repartição constitucional de competências.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Administração Pública",
+          "detail": "Atuação administrativa submetida à Constituição, à legalidade e aos princípios aplicáveis.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Controle de constitucionalidade",
+          "detail": "Mecanismos de verificação da compatibilidade de normas e atos com a Constituição.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Fundamentos da República",
+          "detail": "A Constituição de 1988 estabelece fundamentos como soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa e pluralismo político.",
+          "caveat": "A literalidade e a numeração devem ser conferidas no texto constitucional vigente.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Objetivos fundamentais",
+          "detail": "Diretrizes constitucionais que orientam a atuação estatal, incluindo construção de sociedade livre, justa e solidária e redução de desigualdades.",
+          "caveat": "Não confundir fundamentos da República com objetivos fundamentais.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Direitos e garantias",
+          "detail": "Direitos reconhecem posições jurídicas protegidas; garantias são instrumentos destinados a assegurar sua efetividade.",
+          "caveat": "A distinção é didática e os conceitos podem aparecer relacionados.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Repartição de competências",
+          "detail": "Distribuição constitucional de atribuições legislativas, administrativas e tributárias entre os entes federativos.",
+          "caveat": "Competência comum, concorrente e privativa não são categorias intercambiáveis.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Direito Administrativo — fundamentos gerais",
+      "concepts": [
+        {
+          "title": "Princípios administrativos",
+          "detail": "Legalidade, impessoalidade, moralidade, publicidade e eficiência, além de outros princípios reconhecidos.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Atos administrativos",
+          "detail": "Manifestações da Administração sujeitas a requisitos, atributos e controle de validade.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Poderes administrativos",
+          "detail": "Poderes instrumentais exercidos dentro dos limites legais e sujeitos a controle.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Licitações e contratos",
+          "detail": "Contratações públicas regidas por planejamento, competição, julgamento objetivo e fiscalização, conforme a legislação aplicável.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Responsabilidade do Estado",
+          "detail": "Dever de reparar danos nos termos constitucionais e legais, observados os requisitos de cada hipótese.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Atributos do ato administrativo",
+          "detail": "Presunção de legitimidade, imperatividade e autoexecutoriedade são atributos frequentemente estudados, mas não presentes indistintamente em todo ato.",
+          "caveat": "Autoexecutoriedade depende de previsão legal ou situação juridicamente admitida.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Licitação",
+          "detail": "Processo administrativo voltado à seleção da proposta apta a produzir resultado de contratação vantajoso, observados isonomia e demais princípios legais.",
+          "caveat": "Modalidades, fases e hipóteses de contratação direta devem ser estudadas conforme a legislação vigente.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Responsabilidade civil do Estado",
+          "detail": "Regime de responsabilização estatal por danos causados por seus agentes nessa qualidade, conforme pressupostos constitucionais e legais.",
+          "caveat": "Analisar conduta, dano, nexo causal e hipóteses específicas de exclusão ou regresso.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Agentes públicos",
+          "detail": "Expressão ampla que abrange pessoas que exercem função pública, em diferentes vínculos e regimes jurídicos.",
+          "caveat": "Servidor estatutário é uma categoria de agente público, não sinônimo de todos os agentes.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "Raciocínio lógico e matemática básica",
+      "concepts": [
+        {
+          "title": "Proposição",
+          "detail": "Sentença declarativa à qual se pode atribuir valor lógico verdadeiro ou falso.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Conectivos",
+          "detail": "Operadores como não, e, ou, se... então e se e somente se.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Porcentagem",
+          "detail": "Razão por cem; variações sucessivas devem ser calculadas sobre bases atualizadas.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Proporcionalidade",
+          "detail": "Relação entre grandezas que pode ser direta ou inversamente proporcional.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Estatística descritiva",
+          "detail": "Medidas como média, mediana, moda e dispersão resumem conjuntos de dados.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Negação lógica",
+          "detail": "Operação que inverte o valor lógico de uma proposição: verdadeira torna-se falsa e falsa torna-se verdadeira.",
+          "caveat": "Negar uma condicional não é simplesmente inverter seus termos.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Condicional",
+          "detail": "A proposição “se P, então Q” é falsa apenas quando P é verdadeira e Q é falsa.",
+          "caveat": "A contrapositiva “se não Q, então não P” é logicamente equivalente.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Equivalência lógica",
+          "detail": "Duas proposições são equivalentes quando possuem o mesmo valor lógico em todas as interpretações possíveis.",
+          "caveat": "Equivalência deve ser demonstrada por tabela-verdade ou transformação válida.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Probabilidade básica",
+          "detail": "Em espaço amostral equiprovável, probabilidade é a razão entre casos favoráveis e casos possíveis.",
+          "caveat": "A hipótese de equiprobabilidade precisa ser justificada; não é válida para qualquer experimento.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "title": "Informática, segurança digital e dados",
+      "concepts": [
+        {
+          "title": "Confidencialidade",
+          "detail": "Propriedade que limita o acesso à informação a pessoas ou sistemas autorizados.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Integridade",
+          "detail": "Proteção contra alteração ou destruição não autorizada ou indevida da informação.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Disponibilidade",
+          "detail": "Garantia de acesso à informação e aos serviços quando necessários.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Autenticação e autorização",
+          "detail": "Autenticação verifica identidade; autorização define permissões de acesso.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Proteção de dados pessoais",
+          "detail": "Tratamento de dados deve observar finalidade, adequação, necessidade, segurança e demais requisitos legais.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Criptografia e hash",
+          "detail": "Criptografia permite recuperar o conteúdo com chave adequada; hash produz resumo de tamanho definido e não é projetado para reversão.",
+          "caveat": "Hash de senha exige algoritmo apropriado, salt e parâmetros de custo.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Backup e recuperação",
+          "detail": "Backup mantém cópias recuperáveis; plano de recuperação define procedimentos, prioridades e objetivos para restaurar serviços.",
+          "caveat": "Ter cópia não garante restauração: é necessário testar integridade e tempo de recuperação.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Phishing",
+          "detail": "Técnica de engenharia social que tenta induzir a vítima a revelar dados, executar ações ou abrir conteúdo malicioso.",
+          "caveat": "Verificar remetente, domínio, contexto e canal independente antes de agir.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Princípio do menor privilégio",
+          "detail": "Cada identidade recebe apenas as permissões necessárias para executar suas tarefas.",
+          "caveat": "Revisões periódicas e segregação de funções reduzem risco de abuso e comprometimento.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "title": "Administração pública, orçamento e políticas públicas",
+      "concepts": [
+        {
+          "title": "Ciclo de políticas públicas",
+          "detail": "Formulação, decisão, implementação, monitoramento e avaliação são dimensões analíticas que podem se sobrepor.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Orçamento público",
+          "detail": "Instrumento de planejamento e autorização de receitas e despesas, estruturado pelas normas aplicáveis.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Planejamento governamental",
+          "detail": "Define objetivos, programas, metas e recursos para orientar a ação pública.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Indicadores",
+          "detail": "Medidas de insumos, processos, produtos, resultados e impactos; cada tipo responde a perguntas diferentes.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Transparência e controle social",
+          "detail": "Acesso à informação e participação cidadã fortalecem prestação de contas e controle democrático.",
+          "caveat": "Use a definição no contexto da questão e confira legislação, norma técnica ou entendimento atualizado quando o tema depender de fonte vigente."
+        },
+        {
+          "title": "Ciclo orçamentário",
+          "detail": "Processo que compreende elaboração, discussão, aprovação, execução, controle e avaliação do orçamento.",
+          "caveat": "Não confundir ciclo orçamentário com os instrumentos PPA, LDO e LOA.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "PPA, LDO e LOA",
+          "detail": "PPA estabelece diretrizes, objetivos e metas plurianuais; LDO orienta a elaboração da LOA; LOA estima receitas e fixa despesas.",
+          "caveat": "Prazos e regras concretas dependem da Constituição e das normas aplicáveis ao ente.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Eficiência, eficácia e efetividade",
+          "detail": "Eficiência relaciona recursos e produtos; eficácia observa alcance de metas; efetividade examina efeitos e mudanças na realidade.",
+          "caveat": "Indicadores devem explicitar dimensão, fórmula, fonte e período.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Implementação de políticas públicas",
+          "detail": "Etapa em que decisões e desenhos institucionais são convertidos em ações, serviços e entregas.",
+          "caveat": "A implementação pode alterar resultados previstos por capacidade estatal, coordenação e contexto.",
+          "kind": "conceito autoral de apoio"
+        },
+        {
+          "title": "Avaliação de políticas públicas",
+          "detail": "Examina desenho, processo, resultados ou impactos com critérios, evidências e métodos adequados.",
+          "caveat": "Correlação isolada não comprova causalidade; avaliação deve explicitar limitações metodológicas.",
+          "kind": "conceito autoral de apoio"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PCC-0001",
+      "topic": "B1",
+      "text": "Toda participação de empresas na elaboração de política pública comprova captura do Estado.",
+      "correct": false,
+      "explanation": "Participação pode ser legítima; a avaliação requer evidência de influência indevida, processo decisório e seus efeitos. Contexto: Na elaboração de regra setorial, apenas fornecedores incumbentes são consultados e as alternativas são excluídas sem justificativa. O risco de captura exige documentação dos interesses, abertura à participação e exame das alternativas."
+    },
+    {
+      "id": "PCC-0002",
+      "topic": "B1",
+      "text": "Uma política pode ser considerada eficiente em custo e, simultaneamente, insuficiente quanto à equidade.",
+      "correct": true,
+      "explanation": "Eficiência e equidade são critérios distintos e potencialmente tensionados. Contexto: Uma concessão reduz custos médios, mas exclui comunidades remotas. O gestor deve comparar metas contratuais, universalização, incentivos e medidas de acessibilidade."
+    },
+    {
+      "id": "PCC-0003",
+      "topic": "B1",
+      "text": "O governo é a estrutura permanente do Estado, ao passo que o Estado muda a cada eleição.",
+      "correct": false,
+      "explanation": "A relação está invertida. O Estado permanece como organização política; o governo representa a direção política em determinado período."
+    },
+    {
+      "id": "PCC-0004",
+      "topic": "B1",
+      "text": "Freios e contrapesos permitem controles recíprocos entre instituições, nos limites constitucionais.",
+      "correct": true,
+      "explanation": "Os mecanismos de controle recíproco não negam a separação dos Poderes; são parte de seu equilíbrio institucional."
+    },
+    {
+      "id": "PCC-0386",
+      "topic": "C2",
+      "text": "A presença de dado pessoal em documento impede, em todos os casos, fornecimento de qualquer parte do conteúdo.",
+      "correct": false,
+      "explanation": "A análise de acesso parcial permite compatibilizar informação pública e proteção de dados. Contexto: Pedido de relatório de fiscalização contém dados pessoais de denunciantes. A unidade avalia entrega das conclusões públicas com proteção das identidades."
+    },
+    {
+      "id": "PCC-0387",
+      "topic": "C2",
+      "text": "A baixa quantidade de queixas pode refletir barreiras de acesso ao canal de ouvidoria.",
+      "correct": true,
+      "explanation": "Número registrado não é necessariamente incidência real nem grau de satisfação. Contexto: Uma área remota tem poucas reclamações e nenhuma cobertura de internet. Uma escuta presencial ajuda a analisar a possível subnotificação."
+    },
+    {
+      "id": "PCC-0388",
+      "topic": "C2",
+      "text": "Transparência ativa consiste na divulgação proativa de informações públicas de interesse coletivo.",
+      "correct": true,
+      "explanation": "Não depende de pedido individual, conforme disciplina da Lei de Acesso à Informação."
+    },
+    {
+      "id": "PCC-0389",
+      "topic": "C2",
+      "text": "O princípio da publicidade dispensa exame de dados pessoais e sigilos legalmente protegidos.",
+      "correct": false,
+      "explanation": "Publicidade e proteção de dados precisam ser compatibilizadas segundo as normas aplicáveis."
+    },
+    {
+      "id": "PCC-1695",
+      "topic": "S2",
+      "text": "Verificações de autorização devem ocorrer também na camada de servidor de uma API protegida.",
+      "correct": true,
+      "explanation": "O cliente é controlável pelo usuário; a regra precisa ser aplicada em camada confiável. Contexto: API confia apenas no papel exibido em frontend, sem verificar autorização no servidor. Usuário modifica requisição e alcança registro alheio."
+    },
+    {
+      "id": "PCC-1696",
+      "topic": "S2",
+      "text": "Uma estratégia de idempotência pode ajudar a reduzir efeitos duplicados de retries em operações não naturalmente idempotentes.",
+      "correct": true,
+      "explanation": "Retentativas precisam de tratamento consistente de duplicidade e estado. Contexto: Pagamento recebe duas requisições idênticas por retry. Chave de idempotência pode prevenir duplicidade conforme desenho."
+    },
+    {
+      "id": "PCC-1697",
+      "topic": "S2",
+      "text": "Idempotência pode mitigar efeitos de reenvio de uma mesma requisição.",
+      "correct": true,
+      "explanation": "A operação deve produzir estado consistente após repetições equivalentes, dentro de seu contrato."
+    },
+    {
+      "id": "PCC-1698",
+      "topic": "S2",
+      "text": "A adoção de microsserviços elimina automaticamente a complexidade de implantação e monitoramento.",
+      "correct": false,
+      "explanation": "Sistemas distribuídos adicionam integração, observabilidade e gestão de falhas de rede."
+    },
+    {
+      "id": "G1-Q01",
+      "topic": "G1",
+      "text": "A ideia central de um texto pode ser identificada sem considerar sua relação com os demais parágrafos.",
+      "correct": false,
+      "explanation": "A ideia central deve ser interpretada no conjunto do texto e em sua organização argumentativa."
+    },
+    {
+      "id": "G1-Q02",
+      "topic": "G1",
+      "text": "Inferências válidas devem ser sustentadas por pistas textuais.",
+      "correct": true,
+      "explanation": "Inferir é concluir com base em elementos do texto, sem acrescentar suposições arbitrárias."
+    },
+    {
+      "id": "G2-Q01",
+      "topic": "G2",
+      "text": "A Constituição organiza o Estado e estabelece direitos e garantias fundamentais.",
+      "correct": true,
+      "explanation": "A Constituição disciplina a organização estatal e reconhece direitos e garantias."
+    },
+    {
+      "id": "G2-Q02",
+      "topic": "G2",
+      "text": "A autonomia dos entes federativos significa soberania internacional de cada ente.",
+      "correct": false,
+      "explanation": "Os entes possuem autonomia nos termos constitucionais; a soberania pertence à República Federativa do Brasil."
+    },
+    {
+      "id": "G3-Q01",
+      "topic": "G3",
+      "text": "O poder administrativo deve ser exercido dentro dos limites legais e pode ser controlado.",
+      "correct": true,
+      "explanation": "Poderes administrativos são instrumentais e juridicamente limitados."
+    },
+    {
+      "id": "G3-Q02",
+      "topic": "G3",
+      "text": "A conveniência administrativa permite afastar exigências legais de contratação pública.",
+      "correct": false,
+      "explanation": "A discricionariedade não autoriza descumprir a lei ou os princípios aplicáveis."
+    },
+    {
+      "id": "G4-Q01",
+      "topic": "G4",
+      "text": "Em uma sequência de aumentos percentuais, cada variação incide sobre a base então vigente.",
+      "correct": true,
+      "explanation": "Variações sucessivas são multiplicativas e não devem ser simplesmente somadas."
+    },
+    {
+      "id": "G4-Q02",
+      "topic": "G4",
+      "text": "A média aritmética é sempre resistente a valores extremos.",
+      "correct": false,
+      "explanation": "A média é sensível a valores extremos; a mediana pode ser mais robusta."
+    },
+    {
+      "id": "G5-Q01",
+      "topic": "G5",
+      "text": "Autenticação verifica a identidade; autorização define permissões.",
+      "correct": true,
+      "explanation": "São controles distintos e complementares."
+    },
+    {
+      "id": "G5-Q02",
+      "topic": "G5",
+      "text": "Disponibilidade é a propriedade que impede qualquer alteração de dados.",
+      "correct": false,
+      "explanation": "Isso se relaciona à integridade; disponibilidade trata do acesso quando necessário."
+    },
+    {
+      "id": "G6-Q01",
+      "topic": "G6",
+      "text": "Indicadores de produto e de impacto medem dimensões diferentes de uma política pública.",
+      "correct": true,
+      "explanation": "Produtos registram entregas; impactos tratam de mudanças mais amplas atribuíveis ou associadas à intervenção."
+    },
+    {
+      "id": "G6-Q02",
+      "topic": "G6",
+      "text": "A publicação de despesas, isoladamente, comprova a efetividade de uma política pública.",
+      "correct": false,
+      "explanation": "Transparência financeira não substitui avaliação de resultados e impactos."
+    }
+  ],
+  "cards": [
+    {
+      "id": "F0001",
+      "topic": "B1",
+      "front": "Explique «Estado».",
+      "back": "Organização política com território, povo e poder soberano; distingue-se dos governos que são transitórios."
+    },
+    {
+      "id": "F0002",
+      "topic": "B1",
+      "front": "Que conceito corresponde a: Organização política com território, povo e poder soberano; distingue-se dos governos que são transitórios.",
+      "back": "Estado"
+    },
+    {
+      "id": "F0003",
+      "topic": "B1",
+      "front": "Em qual mapa estudar «Estado»?",
+      "back": "Estado, poder e legitimidade: Organização política com território, povo e poder soberano; distingue-se dos governos que são transitórios."
+    },
+    {
+      "id": "F0004",
+      "topic": "B1",
+      "front": "Explique «Governo».",
+      "back": "Conjunto de dirigentes e decisões políticas que conduz o Estado durante determinado período."
+    },
+    {
+      "id": "F0005",
+      "topic": "B1",
+      "front": "Que conceito corresponde a: Conjunto de dirigentes e decisões políticas que conduz o Estado durante determinado período.",
+      "back": "Governo"
+    },
+    {
+      "id": "F0006",
+      "topic": "B1",
+      "front": "Em qual mapa estudar «Governo»?",
+      "back": "Estado, poder e legitimidade: Conjunto de dirigentes e decisões políticas que conduz o Estado durante determinado período."
+    },
+    {
+      "id": "F0007",
+      "topic": "B1",
+      "front": "Explique «Legitimidade».",
+      "back": "Reconhecimento social da autoridade; não se reduz à existência formal de competência legal."
+    },
+    {
+      "id": "F0008",
+      "topic": "B1",
+      "front": "Que conceito corresponde a: Reconhecimento social da autoridade; não se reduz à existência formal de competência legal.",
+      "back": "Legitimidade"
+    },
+    {
+      "id": "F0226",
+      "topic": "C2",
+      "front": "Explique «Transparência ativa».",
+      "back": "Divulgação proativa de informações de interesse coletivo, independentemente de pedido individual."
+    },
+    {
+      "id": "F0227",
+      "topic": "C2",
+      "front": "Que conceito corresponde a: Divulgação proativa de informações de interesse coletivo, independentemente de pedido individual.",
+      "back": "Transparência ativa"
+    },
+    {
+      "id": "F0228",
+      "topic": "C2",
+      "front": "Em qual mapa estudar «Transparência ativa»?",
+      "back": "Acesso e proteção de informações: Divulgação proativa de informações de interesse coletivo, independentemente de pedido individual."
+    },
+    {
+      "id": "F0229",
+      "topic": "C2",
+      "front": "Explique «Transparência passiva».",
+      "back": "Atendimento a pedidos de informação, com prazos, hipóteses legais e possibilidade de recurso."
+    },
+    {
+      "id": "F0230",
+      "topic": "C2",
+      "front": "Que conceito corresponde a: Atendimento a pedidos de informação, com prazos, hipóteses legais e possibilidade de recurso.",
+      "back": "Transparência passiva"
+    },
+    {
+      "id": "F0231",
+      "topic": "C2",
+      "front": "Em qual mapa estudar «Transparência passiva»?",
+      "back": "Acesso e proteção de informações: Atendimento a pedidos de informação, com prazos, hipóteses legais e possibilidade de recurso."
+    },
+    {
+      "id": "F0232",
+      "topic": "C2",
+      "front": "Explique «Regra de publicidade».",
+      "back": "O acesso é regra; restrições exigem fundamento legal e justificação compatível."
+    },
+    {
+      "id": "F0233",
+      "topic": "C2",
+      "front": "Que conceito corresponde a: O acesso é regra; restrições exigem fundamento legal e justificação compatível.",
+      "back": "Regra de publicidade"
+    },
+    {
+      "id": "F0991",
+      "topic": "S2",
+      "front": "Explique «Monolito».",
+      "back": "Aplicação implantada como unidade, cuja modularidade ainda pode ser bem estruturada."
+    },
+    {
+      "id": "F0992",
+      "topic": "S2",
+      "front": "Que conceito corresponde a: Aplicação implantada como unidade, cuja modularidade ainda pode ser bem estruturada.",
+      "back": "Monolito"
+    },
+    {
+      "id": "F0993",
+      "topic": "S2",
+      "front": "Em qual mapa estudar «Monolito»?",
+      "back": "Estilos arquiteturais: Aplicação implantada como unidade, cuja modularidade ainda pode ser bem estruturada."
+    },
+    {
+      "id": "F0994",
+      "topic": "S2",
+      "front": "Explique «Microsserviços».",
+      "back": "Serviços independentes aumentam autonomia, mas também complexidade distribuída."
+    },
+    {
+      "id": "F0995",
+      "topic": "S2",
+      "front": "Que conceito corresponde a: Serviços independentes aumentam autonomia, mas também complexidade distribuída.",
+      "back": "Microsserviços"
+    },
+    {
+      "id": "F0996",
+      "topic": "S2",
+      "front": "Em qual mapa estudar «Microsserviços»?",
+      "back": "Estilos arquiteturais: Serviços independentes aumentam autonomia, mas também complexidade distribuída."
+    },
+    {
+      "id": "F0997",
+      "topic": "S2",
+      "front": "Explique «Eventos».",
+      "back": "Arquitetura publica ocorrências para consumidores desacoplados com atenção à consistência."
+    },
+    {
+      "id": "F0998",
+      "topic": "S2",
+      "front": "Que conceito corresponde a: Arquitetura publica ocorrências para consumidores desacoplados com atenção à consistência.",
+      "back": "Eventos"
+    },
+    {
+      "id": "G1-F01",
+      "topic": "G1",
+      "front": "Explique: Ideia central.",
+      "back": "Identifique a tese ou informação principal do texto, distinguindo-a de exemplos e detalhes."
+    },
+    {
+      "id": "G1-F02",
+      "topic": "G1",
+      "front": "Explique: Inferência.",
+      "back": "Conclusão apoiada em pistas textuais; não confunda inferência válida com opinião pessoal."
+    },
+    {
+      "id": "G1-F03",
+      "topic": "G1",
+      "front": "Explique: Coesão.",
+      "back": "Mecanismos linguísticos que conectam partes do texto, como pronomes, conjunções e substituições."
+    },
+    {
+      "id": "G1-F04",
+      "topic": "G1",
+      "front": "Explique: Coerência.",
+      "back": "Compatibilidade lógica e temática entre as ideias apresentadas."
+    },
+    {
+      "id": "G1-F05",
+      "topic": "G1",
+      "front": "Explique: Pontuação.",
+      "back": "Sinais de pontuação organizam a estrutura sintática e podem alterar relações de sentido."
+    },
+    {
+      "id": "G2-F01",
+      "topic": "G2",
+      "front": "Explique: Constituição.",
+      "back": "Norma fundamental que organiza o Estado, distribui competências e reconhece direitos e garantias."
+    },
+    {
+      "id": "G2-F02",
+      "topic": "G2",
+      "front": "Explique: Direitos fundamentais.",
+      "back": "Direitos e garantias constitucionais que limitam o poder e protegem pessoas e coletividades."
+    },
+    {
+      "id": "G2-F03",
+      "topic": "G2",
+      "front": "Explique: Organização do Estado.",
+      "back": "Estrutura federativa, entes, autonomia e repartição constitucional de competências."
+    },
+    {
+      "id": "G2-F04",
+      "topic": "G2",
+      "front": "Explique: Administração Pública.",
+      "back": "Atuação administrativa submetida à Constituição, à legalidade e aos princípios aplicáveis."
+    },
+    {
+      "id": "G2-F05",
+      "topic": "G2",
+      "front": "Explique: Controle de constitucionalidade.",
+      "back": "Mecanismos de verificação da compatibilidade de normas e atos com a Constituição."
+    },
+    {
+      "id": "G3-F01",
+      "topic": "G3",
+      "front": "Explique: Princípios administrativos.",
+      "back": "Legalidade, impessoalidade, moralidade, publicidade e eficiência, além de outros princípios reconhecidos."
+    },
+    {
+      "id": "G3-F02",
+      "topic": "G3",
+      "front": "Explique: Atos administrativos.",
+      "back": "Manifestações da Administração sujeitas a requisitos, atributos e controle de validade."
+    },
+    {
+      "id": "G3-F03",
+      "topic": "G3",
+      "front": "Explique: Poderes administrativos.",
+      "back": "Poderes instrumentais exercidos dentro dos limites legais e sujeitos a controle."
+    },
+    {
+      "id": "G3-F04",
+      "topic": "G3",
+      "front": "Explique: Licitações e contratos.",
+      "back": "Contratações públicas regidas por planejamento, competição, julgamento objetivo e fiscalização, conforme a legislação aplicável."
+    },
+    {
+      "id": "G3-F05",
+      "topic": "G3",
+      "front": "Explique: Responsabilidade do Estado.",
+      "back": "Dever de reparar danos nos termos constitucionais e legais, observados os requisitos de cada hipótese."
+    },
+    {
+      "id": "G4-F01",
+      "topic": "G4",
+      "front": "Explique: Proposição.",
+      "back": "Sentença declarativa à qual se pode atribuir valor lógico verdadeiro ou falso."
+    },
+    {
+      "id": "G4-F02",
+      "topic": "G4",
+      "front": "Explique: Conectivos.",
+      "back": "Operadores como não, e, ou, se... então e se e somente se."
+    },
+    {
+      "id": "G4-F03",
+      "topic": "G4",
+      "front": "Explique: Porcentagem.",
+      "back": "Razão por cem; variações sucessivas devem ser calculadas sobre bases atualizadas."
+    },
+    {
+      "id": "G4-F04",
+      "topic": "G4",
+      "front": "Explique: Proporcionalidade.",
+      "back": "Relação entre grandezas que pode ser direta ou inversamente proporcional."
+    },
+    {
+      "id": "G4-F05",
+      "topic": "G4",
+      "front": "Explique: Estatística descritiva.",
+      "back": "Medidas como média, mediana, moda e dispersão resumem conjuntos de dados."
+    },
+    {
+      "id": "G5-F01",
+      "topic": "G5",
+      "front": "Explique: Confidencialidade.",
+      "back": "Propriedade que limita o acesso à informação a pessoas ou sistemas autorizados."
+    },
+    {
+      "id": "G5-F02",
+      "topic": "G5",
+      "front": "Explique: Integridade.",
+      "back": "Proteção contra alteração ou destruição não autorizada ou indevida da informação."
+    },
+    {
+      "id": "G5-F03",
+      "topic": "G5",
+      "front": "Explique: Disponibilidade.",
+      "back": "Garantia de acesso à informação e aos serviços quando necessários."
+    },
+    {
+      "id": "G5-F04",
+      "topic": "G5",
+      "front": "Explique: Autenticação e autorização.",
+      "back": "Autenticação verifica identidade; autorização define permissões de acesso."
+    },
+    {
+      "id": "G5-F05",
+      "topic": "G5",
+      "front": "Explique: Proteção de dados pessoais.",
+      "back": "Tratamento de dados deve observar finalidade, adequação, necessidade, segurança e demais requisitos legais."
+    },
+    {
+      "id": "G6-F01",
+      "topic": "G6",
+      "front": "Explique: Ciclo de políticas públicas.",
+      "back": "Formulação, decisão, implementação, monitoramento e avaliação são dimensões analíticas que podem se sobrepor."
+    },
+    {
+      "id": "G6-F02",
+      "topic": "G6",
+      "front": "Explique: Orçamento público.",
+      "back": "Instrumento de planejamento e autorização de receitas e despesas, estruturado pelas normas aplicáveis."
+    },
+    {
+      "id": "G6-F03",
+      "topic": "G6",
+      "front": "Explique: Planejamento governamental.",
+      "back": "Define objetivos, programas, metas e recursos para orientar a ação pública."
+    },
+    {
+      "id": "G6-F04",
+      "topic": "G6",
+      "front": "Explique: Indicadores.",
+      "back": "Medidas de insumos, processos, produtos, resultados e impactos; cada tipo responde a perguntas diferentes."
+    },
+    {
+      "id": "G6-F05",
+      "topic": "G6",
+      "front": "Explique: Transparência e controle social.",
+      "back": "Acesso à informação e participação cidadã fortalecem prestação de contas e controle democrático."
+    }
+  ],
+  "tutorMetadata": {
+    "tutorBaseVersion": "18.0",
+    "editorialStatus": "conteúdo autoral de apoio; não substitui fonte oficial",
+    "conceptCount": 86,
+    "topicsCount": 9
+  }
+}
