@@ -38,4 +38,4 @@ for(const view of navViews) requireIt(lib.includes('id="view-'+view+'"'), 'Menu 
 for(const view of ['inicio','edital','aulas','questoes','simulados','flashcards','mapas','discursivas','mentor','qa','dados']){
  requireIt(lib.includes('id="view-'+view+'"'),'Seção de navegação ausente: '+view);
 }
-console.log('QA local 18.0.1: sintaxe, estrutura, PIX, navegação delegada/direta, seções, assets e bindings verificados. Testes visuais e deploy ainda requerem validação em produção.');
+console.log('QA local 18.0.2: sintaxe, estrutura, PIX, navegação delegada/direta, seções, assets e bindings verificados. Testes visuais e deploy ainda requerem validação em produção.');
