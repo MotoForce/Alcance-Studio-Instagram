@@ -1,4 +1,4 @@
-name: Publicar Passe para o Concurso 18.0.3
+name: Publicar Passe para o Concurso 18.1.1
 
 'on':
   workflow_dispatch:
