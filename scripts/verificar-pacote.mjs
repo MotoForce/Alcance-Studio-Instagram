@@ -16,7 +16,7 @@ requireIt(fs.existsSync(path.join(root,'.github','workflows','deploy-cloudflare.
 const index=fs.readFileSync(path.join(root,'public','index.html'),'utf8');
 const app=fs.readFileSync(path.join(root,'public','app.js'),'utf8');
 const lib=fs.readFileSync(path.join(root,'public','biblioteca.html'),'utf8');
-requireIt(index.includes('Versão 17.2'),'Versão divergente no index');
+requireIt(index.includes('Versão 18.0'),'Versão divergente no index');
 requireIt(index.includes('id="copy-pix"'),'Botão PIX ausente');
 requireIt(app.includes("navigator.clipboard.writeText(PIX_KEY)"),'Clipboard API ausente');
 requireIt(!app.includes('document.execCommand(\'copy\')'),'Fallback de cópia obsoleto ainda presente');
@@ -24,4 +24,5 @@ requireIt(lib.includes('function switchTo(view)'), 'Navegação ausente');
 for(const view of ['inicio','edital','aulas','questoes','simulados','flashcards','mapas','discursivas','mentor','qa','dados']){
  requireIt(lib.includes('id="view-'+view+'"'),'Seção de navegação ausente: '+view);
 }
-console.log('QA local 17.2: estrutura, biblioteca, PIX, navegação, assets e bindings verificados. Deploy ainda requer validação em produção.');
+requireIt(lib.includes('v18.0'),'Versão divergente na biblioteca');
+console.log('QA local 18.0: estrutura, biblioteca, PIX, navegação, assets e bindings verificados. Deploy ainda requer validação em produção.');
