@@ -4,48 +4,36 @@ const PIX_KEY='rodriguesnrl@gmail.com';
 async function copyPixKey(event){
  if(event){event.preventDefault();event.stopPropagation();}
  const feedback=$('pix-feedback'),button=$('copy-pix'),key=$('pix-key');
- const original=button?button.textContent:'Copiar chave PIX';
- const show=(message,error)=>{
+ const original='Copiar chave PIX';
+ const show=(message,error=false)=>{
   if(feedback){feedback.textContent=message;feedback.classList.toggle('error',!!error);}
   if(button){button.textContent=error?original:'Chave copiada';}
  };
+ // Ação iniciada diretamente pelo clique do usuário.
  try{
-  // Clipboard API: caminho preferencial em HTTPS e navegadores modernos.
-  if(navigator.clipboard && window.isSecureContext){
+  if(navigator.clipboard?.writeText && window.isSecureContext){
    await navigator.clipboard.writeText(PIX_KEY);
-   show('Chave PIX copiada. Confira o destinatário Nailson Rodrigues de Lima no aplicativo do banco antes de pagar.',false);
+   show('Chave PIX copiada. Confira o destinatário Nailson Rodrigues de Lima no aplicativo do banco antes de pagar.');
    return;
   }
-  // Fallback para navegadores móveis que não expõem navigator.clipboard.
+ }catch(_) { /* tenta o mecanismo compatível abaixo */ }
+ try{
   const field=document.createElement('textarea');
-  field.value=PIX_KEY;
-  field.setAttribute('readonly','');
-  field.setAttribute('aria-hidden','true');
-  field.style.position='fixed';field.style.top='0';field.style.left='-9999px';
-  field.style.width='1px';field.style.height='1px';field.style.opacity='0';
-  document.body.appendChild(field);
-  field.focus({preventScroll:true});field.select();field.setSelectionRange(0,field.value.length);
-  let copied=false;
-  try{copied=document.execCommand('copy');}catch(_){copied=false;}
+  field.value=PIX_KEY; field.setAttribute('readonly','');
+  field.style.cssText='position:fixed;left:8px;top:8px;width:280px;height:42px;z-index:99999;font-size:18px;';
+  document.body.appendChild(field); field.focus(); field.select(); field.setSelectionRange(0,PIX_KEY.length);
+  const copied=!!document.execCommand && document.execCommand('copy');
   field.remove();
-  if(copied){
-   show('Chave PIX copiada. Confira o destinatário Nailson Rodrigues de Lima no aplicativo do banco antes de pagar.',false);
-   return;
-  }
-  throw new Error('O navegador bloqueou a cópia automática.');
- }catch(err){
-  show('Não foi possível copiar automaticamente. Toque e segure a chave PIX abaixo para selecioná-la e use Copiar.',true);
-  if(key){
-   key.setAttribute('tabindex','0');
-   key.setAttribute('role','textbox');
-   key.setAttribute('aria-label','Chave PIX para copiar manualmente');
-   try{
-    const range=document.createRange();range.selectNodeContents(key);
-    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-   }catch(_){}
-  }
+  if(copied){show('Chave PIX copiada. Confira o destinatário Nailson Rodrigues de Lima no aplicativo do banco antes de pagar.');return;}
+ }catch(_) { /* apresenta seleção manual */ }
+ show('Cópia automática bloqueada pelo navegador. A chave foi selecionada: toque e segure e escolha “Copiar”.',true);
+ if(key){
+  key.setAttribute('tabindex','0'); key.setAttribute('role','textbox');
+  key.setAttribute('aria-label','Chave PIX para copiar manualmente');
+  try{const range=document.createRange();range.selectNodeContents(key);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);key.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){}
  }
 }
+
 const authConfig=c.firebase||{};
 const configured=authConfig.apiKey&&!authConfig.apiKey.includes('COLE_')&&authConfig.projectId&&authConfig.projectId!=='SEU_PROJETO';
 const version=c.version||'2026-10-28-v4';
@@ -126,7 +114,7 @@ async function acceptTerms(){if(!currentUser)return msg('Faça login para regist
 async function showPremium(){
   const frame=$('premium-frame'), app=$('premium-app');
   app.removeAttribute('srcdoc');
-  app.src='./biblioteca.html?v=18.1.1';
+  app.src='./biblioteca.html?v=18.1.3';
   frame.hidden=false;
   frame.scrollIntoView({behavior:'smooth'});
   msg('Biblioteca completa aberta. Todo o conteúdo está disponível gratuitamente, sem licença ou pagamento.');
@@ -244,7 +232,7 @@ function askTutor(){const query=$('ask-input').value.trim(),out=$('tutor-output'
 function renderTutorSuggestions(){const root=$('ask-suggestions');root.replaceChildren();const map={B1:['Qual a diferença entre Estado e governo?','O que é legitimidade?','Explique pluralismo'],C2:['Qual a diferença entre transparência ativa e passiva?','O que é acesso parcial?','O que é dado pessoal sensível?'],S2:['Qual a diferença entre monolito e microsserviços?','O que é Spring Boot?','Explique injeção de dependências']};for(const text of map[chosenTopic]||[]){const b=elem('button',text,'chip');b.type='button';b.onclick=()=>{$('ask-input').value=text;askTutor();};root.append(b);}}
 function askRandom(){const chips=[...$('ask-suggestions').querySelectorAll('button')];if(!chips.length)return;chips[Math.floor(Math.random()*chips.length)].click();}
 async function init(){
- $('copy-pix').addEventListener('click',copyPixKey);
+ const pixButton=$('copy-pix');if(pixButton)pixButton.addEventListener('click',copyPixKey,{passive:false});
  $('btn-demo').onclick=()=>$('demo').scrollIntoView({behavior:'smooth'});$('google').onclick=startGoogle;$('email-form').onsubmit=login;$('register').onclick=signup;$('logout').onclick=logout;$('refresh-license').onclick=loadAccount;
  $('accept-btn').onclick=acceptTerms;$('open-premium').onclick=showPremium;$('close-premium').onclick=()=>{$('premium-frame').hidden=true;$('premium-app').srcdoc='';$('premium-app').src='about:blank';};$('next-question').onclick=demoQuestion;$('next-card').onclick=()=>newCard(true);
  $('card-filter').onchange=()=>{deckSeen.clear();currentCard=null;$('study-output').replaceChildren();notice('Filtro atualizado. Toque em “Treinar flashcard” para iniciar.');};$('study-minutes').onchange=()=>{state.dailyMinutes=Number($('study-minutes').value);saveState();renderPlan();};
