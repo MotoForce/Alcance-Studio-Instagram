@@ -35,5 +35,8 @@ O workflow executou com sucesso:
 ## Limites e pendências editoriais
 As 3.000 novas questões permanecem com status `rascunho_pendente_revisao`. QA estrutural e lexical não prova correção pedagógica, jurídica, normativa ou técnica de cada gabarito. Revisão individual por especialistas, confronto com edital e bibliografia, atualização normativa e homologação permanecem pendentes. O próprio relatório QA da biblioteca registra limitações similares para itens da base original.
 
+## Correção adicional de CI
+Foi removido `.github/workflows/main.yml`, que continha apenas uma linha em branco e provocava execuções inválidas sem etapas. O workflow dedicado `qa-expansao.yml` passa a ser a referência de validação desta expansão.
+
 ## Publicação
 As correções estão na branch de auditoria. Não houve merge na branch principal nem deploy em produção. A execução CI aprovada valida o build/teste da branch, não o comportamento visual em produção.
