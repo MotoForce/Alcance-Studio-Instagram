@@ -1,0 +1,22 @@
+PASSE PARA O CONCURSO 17.0 — PACOTE UNIFICADO
+
+PUBLICAÇÃO COM UM ÚNICO ACIONAMENTO NO GITHUB ACTIONS
+
+1. Envie TODO o conteúdo deste ZIP para a RAIZ do repositório GitHub (incluindo a pasta oculta .github). Não coloque os arquivos dentro de uma subpasta.
+2. Configure uma única vez em Settings > Secrets and variables > Actions os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
+3. Abra Actions > Publicar Passe para o Concurso 17.0 > Run workflow. O fluxo instala dependências, executa npm test, executa npm run verificar e só então publica com Wrangler.
+4. Depois da primeira configuração, cada push na branch main também executará validação e publicação automaticamente.
+
+CONFIGURAÇÃO PRESERVADA
+- Worker: passe-para-o-concurso
+- D1 binding: DB (banco existente)
+- KV binding: PREMIUM_KV (namespace existente)
+- O workflow NÃO cria banco/namespace e NÃO executa migrações D1 automaticamente.
+
+SEGURANÇA
+- Nunca coloque CLOUDFLARE_API_TOKEN no código, ZIP ou mensagens. Cadastre-o somente como GitHub Actions Secret.
+- Use token da conta correta, com permissões necessárias para Workers, D1 e KV.
+- O workflow altera a versão de produção. Confira o repositório antes de clicar em Run workflow.
+
+LIMITAÇÃO
+O fluxo automatiza validação e deploy, mas não substitui testes funcionais pós-publicação no site. O deploy ainda não foi executado por este pacote.

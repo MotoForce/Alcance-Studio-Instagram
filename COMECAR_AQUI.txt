@@ -1,0 +1,40 @@
+PASSE PARA O CONCURSO 17.0 — MULTICONCURSOS E ACESSO INTEGRAL
+Copyright © 2026 Nailson Rodrigues de Lima
+
+OBJETIVO
+Plataforma independente, gratuita e multiconcursos. O conteúdo completo de estudos está publicado em public/biblioteca.html e pode ser acessado sem login, licença, pagamento, assinatura ou aceite comercial.
+
+O QUE FOI ALTERADO
+- Removida a associação editorial a concurso/órgão específico.
+- Conteúdo transversal ampliado para Português, Constitucional, Administrativo, Raciocínio Lógico, Informática/Segurança Digital e Administração Pública/Orçamento/Políticas Públicas.
+- Biblioteca completa publicada como ativo público.
+- Autenticação é opcional e não bloqueia o conteúdo educacional.
+- Apoio PIX é voluntário e não concede benefícios.
+- O conteúdo Premium antigo foi tornado público por decisão do titular; não coloque dados pessoais, tokens ou segredos em public/.
+
+IMPLANTAÇÃO CLOUDFLARE
+1. Faça backup da publicação atual.
+2. Extraia este ZIP no ambiente de implantação.
+3. Confira wrangler.jsonc: Worker passe-para-o-concurso, D1 DB e KV PREMIUM_KV estão configurados com os identificadores fornecidos pelo titular.
+4. Instale dependências: npm install
+5. Autentique: npx wrangler login
+6. Valide localmente: npm test e npm run verificar
+7. Se for atualizar também as rotas de API/Worker, confira previamente o estado do D1 e aplique somente migrações ainda não aplicadas. Não recrie banco nem namespace.
+8. Publique com npx wrangler deploy após backup e revisão final.
+
+OBSERVAÇÕES
+- O acesso gratuito à biblioteca não depende do backend D1/KV. Esses vínculos permanecem configurados para compatibilidade com os recursos de serviço existentes.
+- As rotas antigas de licença/Kiwify não são usadas para controlar o acesso à biblioteca pública. Não habilite vendas ou checkout.
+- O material é uma base didática transversal, não um edital completo de todas as carreiras. Conferir sempre o edital, legislação e fontes oficiais vigentes.
+- Não há homologação de produção neste pacote. A implantação, domínio, PWA em produção e integrações externas ainda precisam ser testados após o deploy.
+
+
+PUBLICAÇÃO PELO GITHUB ACTIONS (ANDROID)
+1. Envie o conteúdo desta pasta para um repositório GitHub, mantendo a pasta Passe_Concurso_17_0_Multiconcursos na raiz.
+2. Copie também a pasta .github/workflows que acompanha este pacote para a raiz do repositório.
+3. No GitHub: Settings > Secrets and variables > Actions > New repository secret. Crie CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
+4. O token deve ser criado na Cloudflare com permissões para Workers Scripts: Edit, D1: Edit e Workers KV Storage: Edit, limitado à conta correta. Nunca coloque o token em arquivos do repositório ou em mensagens.
+5. Em Actions, selecione Deploy Passe para o Concurso 17.0 e clique em Run workflow. Também executa automaticamente em push para main quando os arquivos do projeto mudam.
+6. Confira o resultado do job. Se falhar, compartilhe o log removendo qualquer dado secreto.
+
+IMPORTANTE: o workflow publica o Worker e os ativos conforme wrangler.jsonc. Ele NÃO executa migrações D1 automaticamente. Não execute migrações sem conferir o histórico do banco. O deploy altera a versão de produção; faça-o somente após confirmar que o repositório contém o pacote correto.
