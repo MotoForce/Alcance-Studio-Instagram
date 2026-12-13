@@ -1,4 +1,4 @@
-PASSE PARA O CONCURSO 17.0 — MULTICONCURSOS E ACESSO INTEGRAL
+PASSE PARA O CONCURSO 17.1 — MULTICONCURSOS E ACESSO INTEGRAL
 Copyright © 2026 Nailson Rodrigues de Lima
 
 OBJETIVO
@@ -27,14 +27,3 @@ OBSERVAÇÕES
 - As rotas antigas de licença/Kiwify não são usadas para controlar o acesso à biblioteca pública. Não habilite vendas ou checkout.
 - O material é uma base didática transversal, não um edital completo de todas as carreiras. Conferir sempre o edital, legislação e fontes oficiais vigentes.
 - Não há homologação de produção neste pacote. A implantação, domínio, PWA em produção e integrações externas ainda precisam ser testados após o deploy.
-
-
-PUBLICAÇÃO PELO GITHUB ACTIONS (ANDROID)
-1. Envie o conteúdo desta pasta para um repositório GitHub, mantendo a pasta Passe_Concurso_17_0_Multiconcursos na raiz.
-2. Copie também a pasta .github/workflows que acompanha este pacote para a raiz do repositório.
-3. No GitHub: Settings > Secrets and variables > Actions > New repository secret. Crie CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
-4. O token deve ser criado na Cloudflare com permissões para Workers Scripts: Edit, D1: Edit e Workers KV Storage: Edit, limitado à conta correta. Nunca coloque o token em arquivos do repositório ou em mensagens.
-5. Em Actions, selecione Deploy Passe para o Concurso 17.0 e clique em Run workflow. Também executa automaticamente em push para main quando os arquivos do projeto mudam.
-6. Confira o resultado do job. Se falhar, compartilhe o log removendo qualquer dado secreto.
-
-IMPORTANTE: o workflow publica o Worker e os ativos conforme wrangler.jsonc. Ele NÃO executa migrações D1 automaticamente. Não execute migrações sem conferir o histórico do banco. O deploy altera a versão de produção; faça-o somente após confirmar que o repositório contém o pacote correto.
