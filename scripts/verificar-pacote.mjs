@@ -36,7 +36,7 @@ for (const match of lib.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) 
   new vm.Script(match[2], {filename:'biblioteca.html:inline-script'});
 }
 
-requireIt(index.includes('Versão 18.0'),'Versão divergente no index');
+requireIt(index.includes('Edição 18.1.1'),'Versão divergente no index');
 requireIt(index.includes('id="copy-pix"'),'Botão PIX ausente');
 requireIt(app.includes("navigator.clipboard.writeText(PIX_KEY)"),'Clipboard API ausente');
 requireIt(!app.includes('document.execCommand(\'copy\')'),'Fallback de cópia obsoleto ainda presente');
@@ -52,4 +52,16 @@ for(const view of navViews) requireIt(lib.includes('id="view-'+view+'"'), 'Menu 
 for(const view of ['inicio','edital','aulas','questoes','simulados','flashcards','mapas','discursivas','mentor','qa','dados']){
  requireIt(lib.includes('id="view-'+view+'"'),'Seção de navegação ausente: '+view);
 }
-console.log('QA local 18.0.3: sintaxe, estrutura, PIX, navegação, manifesto, ícones PWA, precache e bindings verificados. Testes visuais e deploy ainda requerem validação em produção.');
+
+const dataBlock=lib.match(/<script id="data-json" type="application\/json">([\s\S]*?)<\/script>/);
+requireIt(!!dataBlock,'Bloco de dados ausente');
+const content=JSON.parse(dataBlock[1]);
+requireIt(content.questions.length===3170,'Quantidade de questões diferente de 3.170');
+requireIt(content.topics.length===26,'Quantidade de eixos diferente de 26');
+requireIt(content.cards.length===2080,'Quantidade de flashcards diferente de 2.080');
+requireIt(content.expanded.length===52,'Quantidade de aprofundamentos diferente de 52');
+requireIt(!/cebraspe|\bcgu\b/i.test(JSON.stringify(content.course.refs)),'Referência antiga de banca/concurso na biblioteca');
+requireIt(lib.includes('function mentorNextStep(topic)'),'Recomendação adaptativa do tutor ausente');
+requireIt(lib.includes('function mentorQueryHints(query)'),'Expansão de intenção do tutor ausente');
+requireIt(lib.includes('Tutor nativo adaptativo'),'Identificação do tutor nativo ausente');
+console.log('QA local 18.1.1: sintaxe, estrutura, PIX, navegação, manifesto, ícones PWA, precache e bindings verificados. Testes visuais e deploy ainda requerem validação em produção.');
