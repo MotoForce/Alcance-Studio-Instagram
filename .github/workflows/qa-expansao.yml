@@ -8,6 +8,14 @@ on:
       - 'scripts/**'
       - 'package.json'
       - '.github/workflows/qa-expansao.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'public/biblioteca.html'
+      - 'public/expansao/**'
+      - 'scripts/**'
+      - 'package.json'
+      - '.github/workflows/qa-expansao.yml'
   workflow_dispatch:
 jobs:
   qa-integral:
