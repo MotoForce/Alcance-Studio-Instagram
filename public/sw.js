@@ -1,12 +1,14 @@
-/* Passe para o Concurso PWA v17.2 • Firebase — © 2026 Nailson Rodrigues de Lima.
+/* Passe para o Concurso PWA v18.0 • Firebase — © 2026 Nailson Rodrigues de Lima.
  * Cache estritamente publico. NUNCA interceptar /api/, tokens ou Premium.
  */
 'use strict';
-const CACHE = 'passe-public-v17-2-audit-20261213';
+const CACHE = 'passe-public-v18-0-audit-20261213';
 const PREFIX = 'passe-public-';
 const SHELL = [
  '/', '/index.html', '/style.css', '/app.js', '/config.js', '/pwa.js',
- '/demo.json', '/biblioteca.html', '/brand.webp', '/pix-qr.png', '/manifest.webmanifest',
+ '/demo.json', '/biblioteca.html',
+ '/expansao/lote-01-pcc-2001-2052.json', '/expansao/lote-02-pcc-2053-3045.json',
+ '/expansao/lote-03-pcc-3046-4038.json', '/expansao/lote-04-final-pcc-4039-5000.json', '/brand.webp', '/pix-qr.png', '/manifest.webmanifest',
  '/contrato.html', '/privacidade.html',
  '/icons/icon-192.png', '/icons/icon-512.png',
  '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'
