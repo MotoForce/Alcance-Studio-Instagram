@@ -1,0 +1,15 @@
+CORREÇÃO RESPONSIVA — CONTRATO / TERMOS DE USO
+Produto: Passe para o Concurso
+Versão preservada: 18.2.1
+
+- Contêiner .doc aplicado corretamente ao conteúdo principal.
+- Largura fluida limitada à viewport e largura máxima de leitura.
+- Margens e espaçamentos responsivos para telas pequenas.
+- Quebra segura de textos e URLs longos.
+- Prevenção de rolagem horizontal.
+- Conteúdo jurídico preservado.
+- Número da versão mantido em 18.2.1.
+- Demais arquivos do pacote preservados.
+
+Validação: estrutura HTML revisada e integridade do ZIP verificada.
+Limitação: teste visual final depende da publicação e conferência no Android.
