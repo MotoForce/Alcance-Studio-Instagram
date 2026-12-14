@@ -1,0 +1,9 @@
+ativo,tipo,origem/autoria declarada,titular confirmado,evidencia de titularidade/licenca,terceiros envolvidos,licenca/termos,restricoes,acao pendente,responsavel,data,status
+codigo-fonte,codigo,,,,,,,,documentar autoria e contribuicoes,,,
+questoes,texto educacional,,,,,,,,classificar autoral/fonte publica/terceiro e registrar fonte,,,
+flashcards,material educacional,,,,,,,,identificar autoria e fontes,,,
+aprofundamentos,texto educacional,,,,,,,,identificar autoria e fontes,,,
+imagens e icones,midia,,,,,,,,verificar licencas e comprovantes,,,
+marca e identidade visual,marca/design,,,,,,,,verificar titularidade e registros,,,
+bibliotecas e dependencias,software terceiro,,,,,,,,gerar SBOM e revisar licencas,,,
+fontes normativas e publicas,fonte publica,,,,,,,,registrar origem e diferenciar compilacao/comentario autoral,,,
