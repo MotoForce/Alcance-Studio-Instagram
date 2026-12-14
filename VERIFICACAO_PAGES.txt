@@ -1,8 +1,8 @@
-Passe para o Concurso 18.2.0 — GitHub Pages
+Passe para o Concurso 18.2.1 — GitHub Pages
 
 Checklist após publicar:
-[ ] Capa mostra Edição 18.2.0
-[ ] Rodapé mostra Versão 18.2.0
+[ ] Capa mostra Edição 18.2.1
+[ ] Rodapé mostra Versão 18.2.1
 [ ] CSS carregado (layout colorido, sem fonte padrão do navegador)
 [ ] Marca e QR PIX carregam
 [ ] Biblioteca completa abre

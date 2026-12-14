@@ -1,12 +1,12 @@
-/* Passe para o Concurso — GitHub Pages PWA 18.2.0.
+/* Passe para o Concurso — GitHub Pages PWA 18.2.1.
  * Cache relativo ao escopo; não intercepta APIs externas nem requisições não GET.
  */
 'use strict';
-const CACHE='passe-pages-v18-2-0';
+const CACHE='passe-pages-v18-2-1-counter';
 const BASE=self.registration.scope;
-const FILES=['./','./index.html','./style.css','./app.js','./config.js','./pwa.js','./demo.json','./biblioteca.html','./brand.webp','./pix-qr.png','./manifest.webmanifest','./contrato.html','./privacidade.html','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
+const FILES=['./','./index.html','./style.css','./app.js','./config.js','./pwa.js','./access-counter.js','./demo.json','./biblioteca.html','./brand.webp','./pix-qr.png','./manifest.webmanifest','./contrato.html','./privacidade.html','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 const URLS=FILES.map(x=>new URL(x,BASE).href);
-const NETWORK_FIRST=new Set(['./','./index.html','./style.css','./app.js','./config.js','./pwa.js','./biblioteca.html','./manifest.webmanifest'].map(x=>new URL(x,BASE).href));
+const NETWORK_FIRST=new Set(['./','./index.html','./style.css','./app.js','./config.js','./pwa.js','./access-counter.js','./biblioteca.html','./manifest.webmanifest'].map(x=>new URL(x,BASE).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(URLS.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('passe-pages-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});

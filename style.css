@@ -124,3 +124,13 @@ html{scroll-behavior:smooth}body{background:linear-gradient(#f2f8f6,#eef4f5);lin
 /* v18.1.4: contraste reforçado para etiquetas de especialidades e trilhas. */
 .multiconcurso-guide .tag,.tags .tag{background:#d7eee8!important;color:#064f43!important;border:1px solid #8abdaf!important;opacity:1!important;text-shadow:none!important}
 .multiconcurso-guide .tag.gold,.tags .tag.gold{background:#ffedc2!important;color:#573900!important;border-color:#d5b46a!important}
+
+/* Contador público de acessos — integração opcional GoatCounter; versão do produto mantida em 18.2.1 */
+.access-counter-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:22px 0;padding:20px 22px;border:1px solid #cbded8;border-radius:17px;background:linear-gradient(135deg,#f4faf7,#fff)}
+.access-counter-kicker{display:block;color:#0b725b;font-size:.73rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.access-counter-copy h2{margin:4px 0 6px;color:#123d38;font-size:1.15rem}
+.access-counter-copy p{margin:0;color:#566c71;font-size:.88rem}
+.access-counter-number{min-width:145px;text-align:center;padding:12px 18px;border-radius:13px;background:#e5f3ed;border:1px solid #c7e0d5}
+.access-counter-number strong{display:block;color:#075d4b;font-size:1.8rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.access-counter-number small{display:block;margin-top:4px;color:#47665d;font-size:.72rem}
+@media(max-width:560px){.access-counter-card{align-items:stretch;flex-direction:column}.access-counter-number{width:100%;box-sizing:border-box}}

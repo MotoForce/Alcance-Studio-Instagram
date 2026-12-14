@@ -2,8 +2,8 @@
   "id": "./",
   "name": "Passe para o Concurso — Multiconcursos",
   "short_name": "Passe 18.2",
-  "description": "Passe para o Concurso 18.2.0 — preparação gratuita e multiconcursos.",
-  "start_url": "./?origem=pwa&versao=18.2.0",
+  "description": "Passe para o Concurso 18.2.1 — preparação gratuita e multiconcursos.",
+  "start_url": "./?origem=pwa&versao=18.2.1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f7f6",
@@ -34,5 +34,5 @@
       "purpose": "maskable"
     }
   ],
-  "version": "18.2.0"
+  "version": "18.2.1"
 }

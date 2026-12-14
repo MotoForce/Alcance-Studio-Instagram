@@ -1,0 +1,28 @@
+RELATÓRIO DE IMPLEMENTAÇÃO — CONTADOR DE ACESSOS
+Produto: Passe para o Concurso
+Versão pública mantida: 18.2.1
+Revisão técnica: contador de acessos para GitHub Pages
+
+IMPLEMENTADO
+- Cartão visual de acessos na página inicial.
+- Integração com GoatCounter por script oficial.
+- Exibição do total da página inicial via visit_count.
+- Configuração do endpoint em config.js, sem token privado.
+- Estado explícito “Ativação pendente” quando o endpoint não foi configurado.
+- Tratamento de bloqueio/indisponibilidade do script.
+- Inclusão do script no precache do Service Worker.
+- Revisão da política de privacidade e instruções de ativação.
+- Cache interno do PWA renovado sem alterar o número público da versão.
+
+CONFIGURAÇÃO NECESSÁRIA
+O titular precisa criar o site GoatCounter, habilitar “Allow adding visitor counts on your website” e inserir o endpoint no campo PASSE_CONFIG.goatcounter.endpoint em config.js. Até isso ser feito, não existe contador remoto ativo e a interface informa essa condição. Não foi inventado um total nem incorporada chave privada.
+
+VALIDAÇÃO LOCAL
+- Estrutura do pacote e arquivos essenciais verificados.
+- Sintaxe JavaScript verificada com Node.js.
+- Endpoint não configurado testado por inspeção: apresenta estado de ativação pendente.
+- Não foi possível validar contagem real sem um endpoint GoatCounter pertencente ao titular e sem publicação no GitHub Pages.
+- A integração depende de conexão e pode ser bloqueada por extensões de privacidade.
+
+VERSÃO
+Todas as identificações públicas permanecem 18.2.1. A alteração do nome interno do cache do Service Worker serve apenas para atualizar os ativos, não constitui mudança de versão do produto.
