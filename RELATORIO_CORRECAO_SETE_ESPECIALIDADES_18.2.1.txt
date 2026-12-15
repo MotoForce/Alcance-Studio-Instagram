@@ -1,0 +1,47 @@
+PASSE PARA O CONCURSO — RELATÓRIO DE CORREÇÃO DAS SETE ESPECIALIDADES
+Versão-base: 18.2.1
+Data: 14/12/2026
+
+PROBLEMA
+As sete especialidades da página inicial eram elementos <span> sem ação de clique.
+O seletor de especialidade oferecia apenas quatro opções técnicas (auditoria, dados,
+infraestrutura e sistemas), sem representar as sete opções exibidas.
+
+CORREÇÃO APLICADA EM biblioteca.html
+1. As sete especialidades foram convertidas em botões nativos, acessíveis por toque e teclado.
+2. Cada botão seleciona a especialidade correspondente, atualiza o seletor e marca
+   visualmente a opção ativa.
+3. A seleção abre a matriz de aderência ao edital e filtra as disciplinas conforme
+   o catálogo incorporado à biblioteca.
+4. A seleção é persistida no armazenamento local já utilizado pela aplicação.
+5. Preferências antigas são migradas: auditoria -> controle; dados/infra/sistemas -> TI.
+6. Em telas estreitas, os botões quebram em duas colunas, sem depender de rolagem horizontal.
+7. Foram incluídos avisos de cobertura para evitar sugerir que as trilhas administrativa,
+   fiscal, tribunais, policial e educação/saúde possuem especialização completa quando
+   o catálogo atual só contém matérias-base ou conteúdos parciais.
+
+MAPEAMENTO
+- Administrativa: conteúdos básicos e complementares, com administração pública (B4).
+- Controle e auditoria: básicos, complementares e cinco tópicos do grupo auditoria.
+- Fiscal e orçamento: básicos, complementares e conteúdo de finanças/orçamento (A2).
+- Tribunais e jurídico: básicos, complementares e direito público/controle (C3).
+- Policial e segurança: conteúdos básicos e complementares; aviso de lacunas especializadas.
+- Educação e saúde: conteúdos básicos e complementares; aviso de lacunas especializadas.
+- Tecnologia da informação: básicos, complementares, dados, infraestrutura e sistemas.
+
+VALIDAÇÕES EXECUTADAS
+- ZIP de entrada aberto e extraído sem erro.
+- JSON do catálogo incorporado analisado; grupos encontrados: básico (4), complementar (5),
+  auditoria (5), dados (4), infraestrutura (4), sistemas (4).
+- Três blocos JavaScript executáveis passaram em `node --check`.
+- O bloco JSON incorporado foi validado separadamente com JSON.parse.
+- Verificadas presença dos sete botões, chaves, persistência, filtro de catálogo,
+  navegação para a matriz, migração de preferências antigas e regra CSS mobile.
+- Integridade do ZIP final verificada após empacotamento.
+
+LIMITES
+Não foi executado teste de navegador real, Android físico, Lighthouse, nem homologação
+na URL de produção. A correção está aplicada ao pacote local entregue; não foi publicada
+no GitHub Pages nem mesclada à branch principal. A navegação e os filtros foram
+validados por inspeção estrutural e testes de sintaxe/consistência, não por teste E2E.
+As especialidades com aviso de lacunas não devem ser anunciadas como editais completos.
